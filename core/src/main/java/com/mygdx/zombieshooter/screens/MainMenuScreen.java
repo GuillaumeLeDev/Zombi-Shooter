@@ -1,6 +1,7 @@
 package com.mygdx.zombieshooter.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
@@ -11,13 +12,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.GameMain;
 
 public class MainMenuScreen implements Screen {
+    private final GameMain game;
     private SpriteBatch batch;
     private Texture background;
     private BitmapFont font;
-    GlyphLayout layout = new GlyphLayout(); // To center text
+    GlyphLayout layout = new GlyphLayout();
 
     public MainMenuScreen(GameMain gameMain) {
-        System.out.println("toto");
+        this.game = gameMain;
     }
 
     @Override
@@ -50,11 +52,31 @@ public class MainMenuScreen implements Screen {
         float pressX = (screenWidth - layout.width) / 2;
         float pressY = (screenHeight + layout.height) / 2 - 50;
 
+        // Press echap to exit
+        String pressEchap = "Appuie sur [ECHAP] pour fermer";
+        layout.setText(font, pressEchap);
+        float echapX = (screenWidth - layout.width) / 2;
+        float echapY = (screenHeight + layout.height) / 2 - 100;
+
         batch.begin();
         batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         font.draw(batch, title, titleX, titleY);
         font.draw(batch, pressEnter, pressX, pressY);
+        font.draw(batch, pressEchap, echapX, echapY);
         batch.end();
+
+        // GESTION DES TOUCHES
+        // Lancer le jeu sur "Enter"
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            background = new Texture("placeholder.jpg");
+            // Placeholder, plus tard, on instancies un objet Game
+        }
+
+        // Fermer le jeu sur echap
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            System.out.println("Fermeture du jeu.");
+            Gdx.app.exit(); // Exit application
+        }
     }
 
     @Override
