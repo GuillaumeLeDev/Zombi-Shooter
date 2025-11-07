@@ -40,34 +40,32 @@ public class MainMenuScreen implements Screen {
 
         batch.begin();
 
+        // Calculer et centre l'image
         float imgX = (Gdx.graphics.getWidth() - background.getWidth()) / 2f;
         float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
         batch.draw(background, imgX, imgY);
 
         // Clignotement du texte
         float alpha = (float)Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
-        font.setColor(1, 1, 0, alpha);
 
-        // Press a key to start game
+        // ENTER
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
         layout.setText(font, pressEnter);
-        float textX = (Gdx.graphics.getWidth() - layout.width) / 2f;
-        float textY = (Gdx.graphics.getHeight() / 2f) - 100;
+        float enterX = (Gdx.graphics.getWidth()) / 2f - 120;
+        float enterY = (Gdx.graphics.getHeight()) / 2f;
+        font.setColor(22, 219, 101, alpha);
+        font.draw(batch, layout, enterX, enterY);
 
-        font.setColor(1, 1, 0, 1);
-        font.draw(batch, layout, textX, textY);
-
-        // Press echap to exit
+        // ECHAP
         String pressEchap = "Appuie sur [ECHAP] pour fermer";
+        font.setColor(22, 219, 101, alpha);
         layout.setText(font, pressEchap);
-        float quitX = (Gdx.graphics.getWidth() - layout.width) / 1.5f;
-        float quitY = textY - 40;
-
+        float quitX = (Gdx.graphics.getWidth()) / 2f - 120;
+        float quitY = enterY - 40;
         font.draw(batch, layout, quitX, quitY);
 
         batch.end();
 
-        // GESTION DES TOUCHES
         // Start game on [enter]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             background = new Texture("placeholder.jpg");
@@ -76,7 +74,7 @@ public class MainMenuScreen implements Screen {
         // Close menu on [echap]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             System.out.println("Fermeture du jeu.");
-            Gdx.app.exit(); // Exit application
+            Gdx.app.exit();
         }
     }
 
