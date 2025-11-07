@@ -12,22 +12,19 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.Main;
 
 public class MainMenuScreen implements Screen {
-    private final Main game;
-    private SpriteBatch batch;
+    private final SpriteBatch batch;
     private Texture background;
-    private BitmapFont font;
+    private final BitmapFont font;
     private final GlyphLayout layout;
-    private final Music music;
 
     public MainMenuScreen(Main game) {
-        this.game = game;
         this.batch = new SpriteBatch();
         this.background = new Texture("menu_bg.jpg");
         this.font = new BitmapFont();
         this.layout = new GlyphLayout();
 
         // Musique
-        music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);
         music.play();
@@ -74,7 +71,6 @@ public class MainMenuScreen implements Screen {
         // Start game on [enter]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             background = new Texture("placeholder.jpg");
-            // Placeholder, plus tard, on instancies un objet Game
         }
 
         // Close menu on [echap]
