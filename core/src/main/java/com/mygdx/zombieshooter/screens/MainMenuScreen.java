@@ -3,76 +3,81 @@ package com.mygdx.zombieshooter.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.mygdx.zombieshooter.GameMain;
+import com.mygdx.zombieshooter.Main;
 
 public class MainMenuScreen implements Screen {
-    private final GameMain game;
+    private final Main game;
     private SpriteBatch batch;
     private Texture background;
     private BitmapFont font;
-    GlyphLayout layout = new GlyphLayout();
+    private final GlyphLayout layout;
+    private final Music music;
 
-    public MainMenuScreen(GameMain gameMain) {
-        this.game = gameMain;
+    public MainMenuScreen(Main game) {
+        this.game = game;
+        this.batch = new SpriteBatch();
+        this.background = new Texture("menu_bg.jpg");
+        this.font = new BitmapFont();
+        this.layout = new GlyphLayout();
+
+        // Musique
+        music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
+        music.setLooping(true);
+        music.setVolume(0.4f);
+        music.play();
     }
 
     @Override
-    public void show() {
-        batch = new SpriteBatch();
-        background = new Texture("home_menu.jpg");
-        font = new BitmapFont();
-        font.setColor(Color.RED);
-        font.getData().setScale(1f); // Upscale text
-        layout = new GlyphLayout();
-    }
+    public void show() {}
 
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(19, 111, 99, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        int screenWidth = Gdx.graphics.getWidth();
-        int screenHeight = Gdx.graphics.getHeight();
+        batch.begin();
 
-        // Title
-        String title = "Zombie Shooter";
-        layout.setText(font, title);
-        float titleX = (screenWidth - layout.width) / 2;
-        float titleY = (screenHeight + layout.height) / 2 + 50;
+        float imgX = (Gdx.graphics.getWidth() - background.getWidth()) / 2f;
+        float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
+        batch.draw(background, imgX, imgY);
+
+        // Clignotement du texte
+        float alpha = (float)Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
+        font.setColor(1, 1, 0, alpha);
 
         // Press a key to start game
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
         layout.setText(font, pressEnter);
-        float pressX = (screenWidth - layout.width) / 2;
-        float pressY = (screenHeight + layout.height) / 2 - 50;
+        float textX = (Gdx.graphics.getWidth() - layout.width) / 2f;
+        float textY = (Gdx.graphics.getHeight() / 2f) - 100;
+
+        font.setColor(1, 1, 0, 1);
+        font.draw(batch, layout, textX, textY);
 
         // Press echap to exit
         String pressEchap = "Appuie sur [ECHAP] pour fermer";
         layout.setText(font, pressEchap);
-        float echapX = (screenWidth - layout.width) / 2;
-        float echapY = (screenHeight + layout.height) / 2 - 100;
+        float quitX = (Gdx.graphics.getWidth() - layout.width) / 1.5f;
+        float quitY = textY - 40;
 
-        batch.begin();
-        batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        font.draw(batch, title, titleX, titleY);
-        font.draw(batch, pressEnter, pressX, pressY);
-        font.draw(batch, pressEchap, echapX, echapY);
+        font.draw(batch, layout, quitX, quitY);
+
         batch.end();
 
         // GESTION DES TOUCHES
-        // Lancer le jeu sur "Enter"
+        // Start game on [enter]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             background = new Texture("placeholder.jpg");
             // Placeholder, plus tard, on instancies un objet Game
         }
 
-        // Fermer le jeu sur echap
+        // Close menu on [echap]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             System.out.println("Fermeture du jeu.");
             Gdx.app.exit(); // Exit application
