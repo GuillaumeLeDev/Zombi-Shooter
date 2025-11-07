@@ -13,11 +13,10 @@ import com.mygdx.zombieshooter.Main;
 
 public class MainMenuScreen implements Screen {
     private final Main game;
-    private SpriteBatch batch;
+    private final SpriteBatch batch;
     private Texture background;
-    private BitmapFont font;
+    private final BitmapFont font;
     private final GlyphLayout layout;
-    private final Music music;
 
     public MainMenuScreen(Main game) {
         this.game = game;
@@ -27,7 +26,7 @@ public class MainMenuScreen implements Screen {
         this.layout = new GlyphLayout();
 
 
-        music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);
         music.play();

@@ -11,7 +11,7 @@ import com.mygdx.zombieshooter.Main;
 public class LevelScreen implements Screen {
     private final Main game;
     private final SpriteBatch batch;
-    private Texture background;
+    private final Texture background;
 
     public LevelScreen(Main game) {
         this.game = game;
