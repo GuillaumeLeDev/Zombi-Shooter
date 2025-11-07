@@ -16,7 +16,6 @@ public class LevelScreen implements Screen {
     public LevelScreen(Main game) {
         this.game = game;
         this.batch = new SpriteBatch();
-
         this.background = new Texture("MyMap.png");
     }
 

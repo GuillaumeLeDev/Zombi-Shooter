@@ -12,12 +12,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.Main;
 
 public class MainMenuScreen implements Screen {
+    private final Main game;
     private final SpriteBatch batch;
-    private Texture background;
+    private final Texture background;
     private final BitmapFont font;
     private final GlyphLayout layout;
 
     public MainMenuScreen(Main game) {
+        this.game = game;
         this.batch = new SpriteBatch();
         this.background = new Texture("menu_bg.jpg");
         this.font = new BitmapFont();
@@ -68,7 +70,8 @@ public class MainMenuScreen implements Screen {
 
         // Start game on [enter]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            background = new Texture("placeholder.jpg");
+            game.setScreen(new LevelScreen(game));
+            dispose();
         }
 
         // Close menu on [echap]
