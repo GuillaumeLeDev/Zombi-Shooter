@@ -26,7 +26,7 @@ public class MainMenuScreen implements Screen {
         this.font = new BitmapFont();
         this.layout = new GlyphLayout();
 
-        // Musique
+
         music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);
@@ -47,11 +47,11 @@ public class MainMenuScreen implements Screen {
         float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
         batch.draw(background, imgX, imgY);
 
-        // Clignotement du texte
+
         float alpha = (float)Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
         font.setColor(1, 1, 0, alpha);
 
-        // Press a key to start game
+
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
         layout.setText(font, pressEnter);
         float textX = (Gdx.graphics.getWidth() - layout.width) / 2f;
@@ -60,7 +60,7 @@ public class MainMenuScreen implements Screen {
         font.setColor(1, 1, 0, 1);
         font.draw(batch, layout, textX, textY);
 
-        // Press echap to exit
+
         String pressEchap = "Appuie sur [ECHAP] pour fermer";
         layout.setText(font, pressEchap);
         float quitX = (Gdx.graphics.getWidth() - layout.width) / 1.5f;
@@ -70,17 +70,16 @@ public class MainMenuScreen implements Screen {
 
         batch.end();
 
-        // GESTION DES TOUCHES
-        // Start game on [enter]
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             background = new Texture("MyMap.png");
-            // Placeholder, plus tard, on instancies un objet Game
+
         }
 
-        // Close menu on [echap]
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            game.setScreen(new LevelScreen(game)); // Passer à l'écran du niveau
-            dispose(); // Libérer les ressources du menu
+            game.setScreen(new LevelScreen(game));
+            dispose();
         }
     }
 
