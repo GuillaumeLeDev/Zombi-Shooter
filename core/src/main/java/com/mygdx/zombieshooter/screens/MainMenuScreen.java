@@ -73,14 +73,14 @@ public class MainMenuScreen implements Screen {
         // GESTION DES TOUCHES
         // Start game on [enter]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            background = new Texture("placeholder.jpg");
+            background = new Texture("MyMap.png");
             // Placeholder, plus tard, on instancies un objet Game
         }
 
         // Close menu on [echap]
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            System.out.println("Fermeture du jeu.");
-            Gdx.app.exit(); // Exit application
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            game.setScreen(new LevelScreen(game)); // Passer à l'écran du niveau
+            dispose(); // Libérer les ressources du menu
         }
     }
 
