@@ -13,9 +13,9 @@ import com.mygdx.zombieshooter.Main;
 
 public class MainMenuScreen implements Screen {
     private final Main game;
-    private final SpriteBatch batch;
+    private SpriteBatch batch;
     private Texture background;
-    private final BitmapFont font;
+    private BitmapFont font;
     private final GlyphLayout layout;
     private final Music music;
 
@@ -41,7 +41,6 @@ public class MainMenuScreen implements Screen {
         Gdx.gl.glClearColor(19, 111, 99, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-
         batch.begin();
 
         float imgX = (Gdx.graphics.getWidth() - background.getWidth()) / 2f;
@@ -61,7 +60,7 @@ public class MainMenuScreen implements Screen {
         font.setColor(1, 1, 0, 1);
         font.draw(batch, layout, textX, textY);
 
-
+        // Press echap to exit
         String pressEchap = "Appuie sur [ECHAP] pour fermer";
         layout.setText(font, pressEchap);
         float quitX = (Gdx.graphics.getWidth() - layout.width) / 1.5f;
@@ -71,16 +70,17 @@ public class MainMenuScreen implements Screen {
 
         batch.end();
 
-
+        // GESTION DES TOUCHES
+        // Start game on [enter]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            game.setScreen(new LevelScreen(game));
-            dispose();
+            background = new Texture("placeholder.jpg");
+            // Placeholder, plus tard, on instancies un objet Game
         }
 
-
+        // Close menu on [echap]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             System.out.println("Fermeture du jeu.");
-            Gdx.app.exit();
+            Gdx.app.exit(); // Exit application
         }
     }
 
