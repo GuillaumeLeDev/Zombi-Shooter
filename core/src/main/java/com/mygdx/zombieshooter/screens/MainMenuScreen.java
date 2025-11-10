@@ -42,15 +42,13 @@ public class MainMenuScreen implements Screen {
 
         batch.begin();
 
-        // Calculer et centre l'image
         float imgX = (Gdx.graphics.getWidth() - background.getWidth()) / 2f;
         float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
         batch.draw(background, imgX, imgY);
 
-        // Clignotement du texte
         float alpha = (float)Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
 
-        // ENTER
+        // Start game
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
         layout.setText(font, pressEnter);
         float enterX = (Gdx.graphics.getWidth()) / 2f - 120;
@@ -58,7 +56,7 @@ public class MainMenuScreen implements Screen {
         font.setColor(22, 219, 101, alpha);
         font.draw(batch, layout, enterX, enterY);
 
-        // ECHAP
+        // Quit game
         String pressEchap = "Appuie sur [ECHAP] pour fermer";
         font.setColor(22, 219, 101, alpha);
         layout.setText(font, pressEchap);
@@ -68,13 +66,13 @@ public class MainMenuScreen implements Screen {
 
         batch.end();
 
-        // Start game on [enter]
+        // Start game on [ENTER]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             game.setScreen(new LevelScreen(game));
             dispose();
         }
 
-        // Close menu on [echap]
+        // Close menu on [ECHAP]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             System.out.println("Fermeture du jeu.");
             Gdx.app.exit();
