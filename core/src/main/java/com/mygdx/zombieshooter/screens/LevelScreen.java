@@ -8,18 +8,20 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.Main;
 import com.mygdx.zombieshooter.ui.HUD;
+import com.mygdx.zombieshooter.world.GameMap;
 
 public class LevelScreen implements Screen {
     private final Main game;
     private final SpriteBatch batch;
-    private final Texture background;
     private final HUD hud;
+    private GameMap map;
 
     public LevelScreen(Main game) {
         this.game = game;
         this.batch = new SpriteBatch();
-        this.background = new Texture("MyMap.png");
         hud = new HUD(game.batch);
+
+        map = new GameMap();
     }
 
     @Override
@@ -32,9 +34,7 @@ public class LevelScreen implements Screen {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        batch.begin();
-        batch.draw(background, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        batch.end();
+        map.render();
 
         // Display HUD
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
@@ -65,7 +65,7 @@ public class LevelScreen implements Screen {
 
     @Override
     public void dispose() {
+        map.dispose();
         batch.dispose();
-        background.dispose();
     }
 }
