@@ -31,11 +31,11 @@ public class LevelScreen implements Screen {
 
         // Camera
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, 800, 600);
+        camera.setToOrtho(false, 800, 640);
         camera.update();
 
         //Map Chargée
-        map = new TmxMapLoader().load("MyMap.tmx");
+        map = new TmxMapLoader().load("map16x16.tmx");
 
         // Taille de la map 32*32px par tuiles et 20*25 tuiles
         renderer = new OrthogonalTiledMapRenderer(map);
