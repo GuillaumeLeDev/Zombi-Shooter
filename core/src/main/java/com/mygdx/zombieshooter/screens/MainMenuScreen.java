@@ -70,13 +70,6 @@ public class MainMenuScreen implements Screen {
 
         batch.end();
 
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            background = new Texture("MyMap.png");
-
-        }
-
-
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             game.setScreen(new LevelScreen(game));
             dispose();
