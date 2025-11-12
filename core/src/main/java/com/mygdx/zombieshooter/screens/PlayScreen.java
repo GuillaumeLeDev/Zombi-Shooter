@@ -43,6 +43,8 @@ public class PlayScreen implements Screen {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
+        player.update(delta);
+
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         map.render();
         hud.render();
