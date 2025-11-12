@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import com.mygdx.zombieshooter.Main;
+import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.Zombie;
 import com.mygdx.zombieshooter.logic.ZombieSpawner;
 import com.mygdx.zombieshooter.ui.HUD;
@@ -19,14 +20,18 @@ public class PlayScreen implements Screen {
     private final HUD hud;
     private final GameMap map;
 
+    private  Player player;
     private final ZombieSpawner ZombieSpawner;
 
     public PlayScreen(Main game) {
         this.game = game;
+
         this.batch = new SpriteBatch();
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
+        player = new Player(100, 100);
+
     }
 
     @Override
@@ -48,6 +53,13 @@ public class PlayScreen implements Screen {
         }
 
         ZombieSpawner.update(delta);
+
+        game.batch.begin();
+
+        // Draw entities
+        player.render(game.batch);
+
+        game.batch.end();
 
 
         // Affiche Zombies
