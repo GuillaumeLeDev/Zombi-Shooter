@@ -66,9 +66,14 @@ public class MainMenuScreen implements Screen {
 
         batch.end();
 
+<<<<<<< HEAD
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            game.setScreen(new PlayScreen(game));
+=======
         // Start game on [ENTER]
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             game.setScreen(new LevelScreen(game));
+>>>>>>> develop
             dispose();
         }
 

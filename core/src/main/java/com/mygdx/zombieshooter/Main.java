@@ -6,14 +6,17 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.screens.MainMenuScreen;
 
-public class Main extends Game {
+import java.util.regex.MatchResult;
 
+public class Main extends Game {
     public SpriteBatch batch;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
         setScreen((Screen) new MainMenuScreen(this));
+        batch = new SpriteBatch();
+
     }
 
     @Override
