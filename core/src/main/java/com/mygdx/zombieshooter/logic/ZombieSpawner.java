@@ -54,7 +54,6 @@ public class ZombieSpawner {
     }
 
     // Varie les points de spawns
-
     private Vector2 getRandomSpawnPoint(){
         int index = random.nextInt(spawnPoints.size());
         return spawnPoints.get(index);
