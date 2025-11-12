@@ -19,7 +19,6 @@ public class LevelScreen implements Screen {
         this.game = game;
         this.batch = new SpriteBatch();
         hud = new HUD(game.batch);
-
         map = new GameMap();
     }
 
@@ -35,7 +34,6 @@ public class LevelScreen implements Screen {
 
         map.render();
 
-        // Display HUD
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         hud.render();
 
