@@ -13,7 +13,6 @@ public class GameScreen implements Screen {
         this.game = game;
     }
 
-    // Render pour les actions répetées
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(0.1f, 0.1f, 0.1f, 1);
@@ -24,7 +23,6 @@ public class GameScreen implements Screen {
         }
     }
 
-    // Show pour les actions non repétées
     @Override public void show() {
     }
 

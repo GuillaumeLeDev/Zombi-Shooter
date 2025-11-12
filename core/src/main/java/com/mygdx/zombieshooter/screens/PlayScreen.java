@@ -30,9 +30,9 @@ public class PlayScreen implements Screen {
     private final Main game;
 
     // Variables nécessaire pour Tiled
-    private OrthographicCamera camera;
+    private final OrthographicCamera camera;
     private TiledMap map;
-    private OrthogonalTiledMapRenderer renderer;
+    private final OrthogonalTiledMapRenderer renderer;
 
     private float largeurMax;
     private float hauteurMax;
@@ -43,7 +43,7 @@ public class PlayScreen implements Screen {
     private MapLayer murLayer;
 
     //Variable Zombies
-    private ZombieSpawner ZombieSpawner;
+    private final ZombieSpawner ZombieSpawner;
 
 //    private Random random = new Random();
 

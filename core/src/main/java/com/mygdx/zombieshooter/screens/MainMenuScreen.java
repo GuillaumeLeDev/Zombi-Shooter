@@ -13,11 +13,10 @@ import com.mygdx.zombieshooter.Main;
 
 public class MainMenuScreen implements Screen {
     private final Main game;
-    private SpriteBatch batch;
-    private Texture background;
-    private BitmapFont font;
+    private final SpriteBatch batch;
+    private final Texture background;
+    private final BitmapFont font;
     private final GlyphLayout layout;
-    private final Music music;
 
     public MainMenuScreen(Main game) {
         this.game = game;
@@ -26,8 +25,8 @@ public class MainMenuScreen implements Screen {
         this.font = new BitmapFont();
         this.layout = new GlyphLayout();
 
-
-        music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
+        // Musique
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);
         music.play();
@@ -47,32 +46,41 @@ public class MainMenuScreen implements Screen {
         float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
         batch.draw(background, imgX, imgY);
 
-
         float alpha = (float)Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
-        font.setColor(1, 1, 0, alpha);
 
-
+        // Start game
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
         layout.setText(font, pressEnter);
-        float textX = (Gdx.graphics.getWidth() - layout.width) / 2f;
-        float textY = (Gdx.graphics.getHeight() / 2f) - 100;
+        float enterX = (Gdx.graphics.getWidth()) / 2f - 120;
+        float enterY = (Gdx.graphics.getHeight()) / 2f;
+        font.setColor(22, 219, 101, alpha);
+        font.draw(batch, layout, enterX, enterY);
 
-        font.setColor(1, 1, 0, 1);
-        font.draw(batch, layout, textX, textY);
-
-
+        // Quit game
         String pressEchap = "Appuie sur [ECHAP] pour fermer";
+        font.setColor(22, 219, 101, alpha);
         layout.setText(font, pressEchap);
-        float quitX = (Gdx.graphics.getWidth() - layout.width) / 1.5f;
-        float quitY = textY - 40;
-
+        float quitX = (Gdx.graphics.getWidth()) / 2f - 120;
+        float quitY = enterY - 40;
         font.draw(batch, layout, quitX, quitY);
 
         batch.end();
 
+<<<<<<< HEAD
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             game.setScreen(new PlayScreen(game));
+=======
+        // Start game on [ENTER]
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            game.setScreen(new LevelScreen(game));
+>>>>>>> develop
             dispose();
+        }
+
+        // Close menu on [ECHAP]
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            System.out.println("Fermeture du jeu.");
+            Gdx.app.exit();
         }
     }
 

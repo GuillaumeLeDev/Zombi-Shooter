@@ -9,12 +9,11 @@ import com.mygdx.zombieshooter.screens.MainMenuScreen;
 import java.util.regex.MatchResult;
 
 public class Main extends Game {
-
-
     public SpriteBatch batch;
 
     @Override
     public void create() {
+        batch = new SpriteBatch();
         setScreen((Screen) new MainMenuScreen(this));
         batch = new SpriteBatch();
 
@@ -27,6 +26,7 @@ public class Main extends Game {
 
     @Override
     public void dispose() {
+        batch.dispose();
         if (getScreen() != null) {
             getScreen().dispose();
         }
