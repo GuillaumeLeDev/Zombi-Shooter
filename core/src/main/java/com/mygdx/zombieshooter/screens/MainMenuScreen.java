@@ -65,15 +65,14 @@ public class MainMenuScreen implements Screen {
 
         // Keyboard control
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            game.setScreen(new LevelScreen(game));
-            dispose();
-        }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            System.out.println("Fermeture du jeu.");
-            Gdx.app.exit();
+            game.setScreen(new PlayScreen(game));
+
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+                System.out.println("Fermeture du jeu.");
+                Gdx.app.exit();
+            }
         }
     }
-
     @Override public void show() {}
     @Override public void resize(int width, int height) {}
     @Override public void pause() {}

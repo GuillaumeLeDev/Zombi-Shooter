@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.Main;
 import com.mygdx.zombieshooter.ui.HUD;
@@ -14,7 +13,7 @@ public class LevelScreen implements Screen {
     private final Main game;
     private final SpriteBatch batch;
     private final HUD hud;
-    private GameMap map;
+    private final GameMap map;
 
     public LevelScreen(Main game) {
         this.game = game;
