@@ -2,7 +2,6 @@ package com.mygdx.zombieshooter.entities;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
-import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -19,9 +18,7 @@ public class Zombie {
     private float stateTime = 0f;
     private boolean active = true;
 
-
-
-    // Attaque
+    // Attack time delay
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
 
@@ -58,6 +55,7 @@ public class Zombie {
 
         stateTime += delta;
         attackTimer += delta;
+
 
         // Follow player
         float dx = playerX - x;
@@ -114,14 +112,4 @@ public class Zombie {
     public void dispose() {
         sheet.dispose();
     }
-
-    public TextureRegion getCurrentFrame() {
-        return currentFrame;
-    }
-
-    public void update(float delta) {
-
-    }
-
-
 }
