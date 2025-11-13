@@ -1,4 +1,3 @@
 package com.mygdx.zombieshooter.entities.enums;
 
-public enum State {
-}
+public enum State { IDLE, RUN, MELEE, DEAD, RELOAD, HURT }
