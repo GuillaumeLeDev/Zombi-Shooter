@@ -20,7 +20,7 @@ public class PlayScreen implements Screen {
     private final HUD hud;
     private final GameMap map;
 
-    private  Player player;
+    private final  Player player;
     private final ZombieSpawner ZombieSpawner;
 
     public PlayScreen(Main game) {
@@ -30,7 +30,7 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Player(100, 100);
+        player = new Player(75, 75);
 
     }
 
@@ -43,7 +43,7 @@ public class PlayScreen implements Screen {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        player.update(delta);
+        player.update(delta, map);
 
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         map.render();
