@@ -133,7 +133,7 @@ public class Enemy implements Character{
     public int getScore(){
         return score;
     }
-
+    //Temporaire sera géré dans zombie plus tard
     public void setState(State majState){
         this.state = majState;
         switch (majState) {
