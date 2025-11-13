@@ -72,4 +72,5 @@ public class GameMap {
         camera.position.x = MathUtils.clamp(camera.position.x, halfW, mapWidth  - halfW);
         camera.position.y = MathUtils.clamp(camera.position.y, halfH, mapHeight - halfH);
     }
+
 }

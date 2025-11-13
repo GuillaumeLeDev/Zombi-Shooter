@@ -138,14 +138,16 @@ public class Player implements Character {
 
         float angle = MathUtils.atan2(dy, dx)*MathUtils.radiansToDegrees;
 
+        System.out.println(angle);
+
         //A supprimer les up et down
 
-        if (angle >= -45 && angle <=45){
+        if (angle >=0 && angle<=90 ){
             direction = "right";
-        } else if(angle > 45 && angle < 135){
-            direction = "up";
-        } else if (angle < -45 && angle > -135) {
-            direction = "down";
+        } else if(angle<=0 && angle >= -90) {
+            direction = "right";
+        } else if (angle >= 90.01 && angle <= 180 ) {
+            direction = "left";
         } else {
             direction = "left";
         }

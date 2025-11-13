@@ -19,8 +19,6 @@ public class Zombie {
     private float stateTime = 0f;
     private boolean active = true;
 
-
-
     // Attaque
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
