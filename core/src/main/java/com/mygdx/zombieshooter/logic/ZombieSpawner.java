@@ -2,6 +2,7 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+import com.mygdx.zombieshooter.entities.Enemy;
 import com.mygdx.zombieshooter.entities.Zombie;
 
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ public class ZombieSpawner {
 
     private final List<Vector2> spawnPoints = new ArrayList<>();
     private Random random = new Random();
-    private final List<Zombie> zombies = new ArrayList<>();
+    private final List<Enemy> zombies = new ArrayList<>();
 
     private float spawnTimer = 0f;
     private float spawnInterval = 2f; // un zombie toutes les 2 secondes
@@ -24,7 +25,7 @@ public class ZombieSpawner {
         //initSpawnRandom(); Permet de créer des zombies dès le départ du jeu
     }
 
-    public List<Zombie> getZombies() {
+    public List<Enemy> getZombies() {
         return zombies;
     }
 
