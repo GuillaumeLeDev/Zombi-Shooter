@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.mygdx.zombieshooter.world.GameMap;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -12,7 +13,7 @@ import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.Zombie;
 import com.mygdx.zombieshooter.logic.ZombieSpawner;
 import com.mygdx.zombieshooter.ui.HUD;
-import com.mygdx.zombieshooter.world.GameMap;
+
 
 public class PlayScreen implements Screen {
     private final Main game;
@@ -30,8 +31,7 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Player(100, 100);
-
+        player = new Player(100, 100, "Gangsters_1/Idle_2.png", 10);
     }
 
     @Override
@@ -43,7 +43,7 @@ public class PlayScreen implements Screen {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        player.update(delta);
+        player.update(delta, map.getCamera());
 
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         map.render();
