@@ -13,17 +13,17 @@ import com.mygdx.zombieshooter.entities.enums.State;
 
 import java.util.Arrays;
 
-public class Player implements Character {
+public abstract class Player implements Character {
     private float x, y, speed;
     private String direction;
     private float stateTime;
     private Texture sheet;
-    private Animation<TextureRegion> walkLeft, walkRight;
-    private TextureRegion currentFrame;
+    protected Animation<TextureRegion> walkLeft, walkRight;
+    protected TextureRegion currentFrame;
     private Weapon weapon;
-    private State state = State.IDLE;
-    private String path;
-    private int nbSprite;
+    protected State state = State.IDLE;
+    private String path_IDLE;
+    private int nbSprite_IDLE;
     private boolean move = false;
     private boolean onAttack = false;
     private float attackTimer = 0f;
@@ -32,16 +32,30 @@ public class Player implements Character {
     private int health = 100;
     private boolean alive = true;
 
-    public Player(float startX, float startY, String path, int nbSprite) {
+    public Player(float startX, float startY,String path_IDLE, int nbSprite_IDLE, int health, int speed) {
         this.x = startX;
         this.y = startY;
         this.speed = 100f;
         // A modifier pour passer sur un enum
         this.direction = "right";
-        this.path = path;
+        this.health = health;
+        this.speed = speed;
+        this.path_IDLE = path_IDLE;
+        this.nbSprite_IDLE = nbSprite_IDLE;
 
-        loadSheet(path, nbSprite);
+        loadSheet(path_IDLE, nbSprite_IDLE);
     }
+
+    public final void setState(State StateOk) {
+        if (this.state == StateOk) return;
+
+        this.state = StateOk;
+        stateTime = 0f;
+
+        onStateChanged(StateOk);
+    }
+
+    protected abstract void onStateChanged(State StateOk);
 
     public void setWeapon(Weapon weapon) {
         this.weapon = weapon;
@@ -104,7 +118,6 @@ public class Player implements Character {
             left = false;
         }
 
-
         if (state == State.MELEE) {
             if (left) {
                 currentFrame = walkLeft.getKeyFrame(stateTime, false);
@@ -137,10 +150,6 @@ public class Player implements Character {
         float dy = souris.y - Y;
 
         float angle = MathUtils.atan2(dy, dx)*MathUtils.radiansToDegrees;
-
-        System.out.println(angle);
-
-        //A supprimer les up et down
 
         if (angle >=0 && angle<=90 ){
             direction = "right";
@@ -198,41 +207,6 @@ public class Player implements Character {
 
     public void dispose() {
         sheet.dispose();
-    }
-
-    public void setState(State majState){
-
-        if (this.state == majState) return;
-
-        this.state = majState;
-
-        switch (majState) {
-            case IDLE:
-                loadSheet("Gangsters_1/Idle_2.png", 11);
-                walkLeft.setPlayMode(Animation.PlayMode.LOOP);
-                walkRight.setPlayMode(Animation.PlayMode.LOOP);
-                break;
-            case RUN:
-                loadSheet("Gangsters_1/Walk.png", 10);
-                walkLeft.setPlayMode(Animation.PlayMode.LOOP);
-                walkRight.setPlayMode(Animation.PlayMode.LOOP);
-                break;
-            case MELEE:
-                loadSheet("Gangsters_1/Shot.png", 4);
-                walkLeft.setPlayMode(Animation.PlayMode.NORMAL);
-                walkRight.setPlayMode(Animation.PlayMode.NORMAL);
-                break;
-            case HURT:
-                loadSheet("Gangsters_1/Hurt.png", 5);
-                walkLeft.setPlayMode(Animation.PlayMode.NORMAL);
-                walkRight.setPlayMode(Animation.PlayMode.NORMAL);
-                break;
-            case DEAD:
-                loadSheet("Gangsters_1/Dead.png", 5);
-                walkLeft.setPlayMode(Animation.PlayMode.NORMAL);
-                walkRight.setPlayMode(Animation.PlayMode.NORMAL);
-                break;
-        }
     }
 
     public State getState(){
