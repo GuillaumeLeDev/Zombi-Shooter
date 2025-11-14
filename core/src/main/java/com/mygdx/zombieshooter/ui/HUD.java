@@ -11,22 +11,16 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.Color;
 
 public class HUD {
-
     private final Stage stage;
-    private final Viewport viewport;
-
-    private final Label scoreLabel;
-    private final Label healthLabel;
-    private final Label titleLabel;
 
     public HUD(SpriteBatch batch) {
-        viewport = new FitViewport(800, 480, new OrthographicCamera());
+        Viewport viewport = new FitViewport(800, 480, new OrthographicCamera());
         stage = new Stage(viewport, batch);
 
         BitmapFont font = new BitmapFont();
-        titleLabel = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
-        scoreLabel = new Label("Score: 0", new Label.LabelStyle(font, Color.WHITE));
-        healthLabel = new Label("Vie: 100", new Label.LabelStyle(font, Color.BLUE));
+        Label titleLabel = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
+        Label scoreLabel = new Label("Score: 0", new Label.LabelStyle(font, Color.WHITE));
+        Label healthLabel = new Label("Vie: 100", new Label.LabelStyle(font, Color.BLUE));
 
         Table table = new Table();
         table.top();

@@ -66,13 +66,10 @@ public class ZombieSpawner {
 
     public void update(float delta) {
         if (delta <= 0) return;
-
         spawnTimer += delta;
 
         if (spawnTimer >= spawnInterval) {
-
             spawnTimer = 0f;
-
             if (zombies.size() < maxZombies){
                 spawnZombie();
             }

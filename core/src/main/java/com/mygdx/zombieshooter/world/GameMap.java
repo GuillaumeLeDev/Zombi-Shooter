@@ -20,7 +20,6 @@ public class GameMap {
     private final TiledMap map;
     private final OrthogonalTiledMapRenderer renderer;
     private final OrthographicCamera camera;
-    private final Viewport viewport;
 
     private final float mapWidth;
     private final float mapHeight;
@@ -45,7 +44,7 @@ public class GameMap {
         camera = new OrthographicCamera();
         camera.setToOrtho(false, mapWidth, mapHeight);
 
-        viewport = new FitViewport(mapWidth, mapHeight, camera);
+        Viewport viewport = new FitViewport(mapWidth, mapHeight, camera);
 
         loadCollisionRects();
     }
