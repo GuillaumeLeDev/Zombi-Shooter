@@ -50,6 +50,29 @@ public class Enemy implements Character{
         stateTime += delta;
         attackTimer += delta;
 
+        float attackRange = 30f;
+
+        // Déplacement
+        float dx  = playerX - getX();
+        float dy  = playerY -  getY();
+        float dist = (float) Math.sqrt(dx*dx + dy*dy);
+
+        if (dist > 1){
+            x += (dx / dist) * speed * delta;
+            y += (dy / dist) * speed * delta;
+
+            if (Math.abs(dx) > Math.abs(dy)) {
+                direction = (dx > 0) ? "right" : "left";}
+        }
+        if (dist > 1f) {
+            setState(com.mygdx.zombieshooter.entities.enums.State.RUN);
+        } else {
+            setState(com.mygdx.zombieshooter.entities.enums.State.IDLE);
+        }
+
+
+
+
     }
 
     public void render(SpriteBatch batch) {
