@@ -1,5 +1,7 @@
 package com.mygdx.zombieshooter.entities;
 
+// Passer en abstract la fonction Enemy
+
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -8,28 +10,32 @@ import com.mygdx.zombieshooter.entities.enums.State;
 
 import java.util.Arrays;
 
-public class Enemy implements Character{
+public abstract class Enemy implements Character{
     private float x, y;
     private float speed = 40f;
     private int health = 100;
     private Texture sheet;
-    private Animation<TextureRegion> walkDown, walkLeft, walkRight, walkUp;
-    private TextureRegion currentFrame;
+
+    protected Animation<TextureRegion> walkLeft, walkRight;
+    protected TextureRegion currentFrame;
     private String direction = "right";
     private float stateTime = 0f;
+
     private boolean alive = true;
     private String path;
     private int nbSprite;
+
     private int damage;
-    private int hitBox;
     private int score;
-    private State state = State.IDLE;
+
+    protected State state = State.IDLE;
     private boolean move = false;
+
     private boolean onAttack = false;
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
 
-    public Enemy(float x, float y, String path, int health, float speed, float attackCooldown, int nbSprite, int damage, int hitBox, int score) {
+    public Enemy(float x, float y, String path, int nbSprite, int health, float speed, float attackCooldown, int damage, int score) {
         this.x = x;
         this.y = y;
         this.health = health;
@@ -38,7 +44,6 @@ public class Enemy implements Character{
         this.nbSprite = nbSprite;
         this.path = path;
         this.damage = damage;
-        this.hitBox = hitBox;
         this.score = score;
 
         loadSheet(path, nbSprite);
@@ -49,8 +54,52 @@ public class Enemy implements Character{
 
         stateTime += delta;
         attackTimer += delta;
+        move =false;
+
+        State newState;
+        if (onAttack) {
+            newState = State.MELEE;
+        } else if (move) {
+            newState = State.RUN;
+        } else {
+            newState = State.IDLE;
+        }
+
+        if (newState != state) {
+            setState(newState);
+        }
+
+        boolean left;
+
+        if(direction == "left"){
+            left = true;
+        } else {
+            left = false;
+        }
+
+        if (state == State.MELEE) {
+            if (left) {
+                currentFrame = walkLeft.getKeyFrame(stateTime, false);
+            } else {
+                currentFrame = walkRight.getKeyFrame(stateTime, false);
+            }
+        } else if (state == State.RUN) {
+            if (left) {
+                currentFrame = walkLeft.getKeyFrame(stateTime, true);
+            } else {
+                currentFrame = walkRight.getKeyFrame(stateTime, true);
+            }
+        } else {
+            if (left) {
+                currentFrame = walkLeft.getKeyFrame(stateTime, true);
+            } else {
+                currentFrame = walkRight.getKeyFrame(stateTime, true);
+            }
+        }
 
     }
+
+    protected abstract void onStateChanged(State newState);
 
     public void render(SpriteBatch batch) {
         if (alive)
@@ -108,6 +157,16 @@ public class Enemy implements Character{
     }
 
     @Override
+    public final void setState(State newState) {
+        if (this.state == newState) return;
+
+        this.state = newState;
+        stateTime = 0f;
+
+        onStateChanged(newState);
+    }
+
+    @Override
     public boolean onMove() {
         return move;
     }
@@ -126,27 +185,15 @@ public class Enemy implements Character{
         return health;
     }
 
-    public int getHitBox(){
-        return hitBox;
-    }
-
     public int getScore(){
         return score;
-    }
-
-    public void setState(State majState){
-        this.state = majState;
-        switch (majState) {
-            case IDLE:    loadSheet("Homeless_1/Idle_2.png", 11); move = false; break;
-            case RUN:    loadSheet("Gangsters_1/Walk.png",10); move = true; break;
-            case MELEE:  loadSheet("Gangsters_1/Attack_1.png",4); move = true; break;
-            case DEAD:    loadSheet("Gangsters_1/Dead.png",5); move = true; break;
-            case HURT: loadSheet("Gangsters_1/Hurt.png",5);move = true;
-        }
     }
 
     public State getState(){
         return state;
     }
+
+
+
 
 }
