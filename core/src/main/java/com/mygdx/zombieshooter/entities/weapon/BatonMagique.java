@@ -1,19 +1,22 @@
-package com.mygdx.zombieshooter.entities;
+package com.mygdx.zombieshooter.entities.weapon;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.mygdx.zombieshooter.entities.Bullet;
+import com.mygdx.zombieshooter.entities.Weapon;
 import com.mygdx.zombieshooter.entities.enums.AttackType;
 import com.mygdx.zombieshooter.entities.interfaces.Attacker;
+
 import java.util.List;
 
-public class AssaultRifle extends Weapon {
+public class BatonMagique extends Weapon {
 
     private float speed;
     private float range;
     private Texture texture;
     private final List<Bullet> bullets;
 
-    public AssaultRifle(float speed, float range, String path, List<Bullet> bullets) {
-        super(30, 0.3f);
+    public BatonMagique(float speed, float range, String path, List<Bullet> bullets) {
+        super(50, 0.3f);
         this.speed = speed;
         this.range = range;
         this.bullets = bullets;

@@ -100,8 +100,16 @@ public abstract class Player implements Character, Attacker {
                 Vector3 mouse = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
                 camera.unproject(mouse);
 
-                float originX = this.getX() + 60;
-                float originY = this.getY()+ 18;
+                float originX;
+                float originY;
+
+                if(direction == "left"){
+                    originX = this.getX() + 10;
+                    originY = this.getY()+ 15;
+                }else{
+                    originX = this.getX() + 20;
+                    originY = this.getY()+ 15;
+                }
 
                 weapon.attack(this, originX, originY, mouse.x, mouse.y, AttackType.NORMAL);
 

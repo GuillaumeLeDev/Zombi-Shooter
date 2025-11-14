@@ -1,8 +1,9 @@
-package com.mygdx.zombieshooter.entities;
+package com.mygdx.zombieshooter.entities.player;
 
+import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.enums.State;
 
-public class Joueur1 extends Player{
+public class Joueur1 extends Player {
     public Joueur1() {
         super(100, 100, "Gangsters_1/Idle_2.png", 10, 100, 100);
     }

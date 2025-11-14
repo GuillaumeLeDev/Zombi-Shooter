@@ -1,15 +1,12 @@
 package com.mygdx.zombieshooter.logic;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
-import com.mygdx.zombieshooter.entities.Zombie;
-import com.mygdx.zombieshooter.entities.ZombieE;
+import com.mygdx.zombieshooter.entities.enemy.ZombieE;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.Vector;
 
 public class ZombieSpawner {
 

@@ -5,6 +5,9 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.mygdx.zombieshooter.entities.*;
+import com.mygdx.zombieshooter.entities.player.Joueur1;
+import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
+import com.mygdx.zombieshooter.entities.weapon.BatonMagique;
 import com.mygdx.zombieshooter.world.GameMap;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -28,6 +31,7 @@ public class PlayScreen implements Screen {
 
     private final List<Bullet> bullets;
     private AssaultRifle assaultRifle;
+    private BatonMagique batonMagique;
 
     public PlayScreen(Main game) {
         this.game = game;
@@ -40,7 +44,8 @@ public class PlayScreen implements Screen {
         bullets = new ArrayList<>();
 
         assaultRifle = new AssaultRifle(500f, 600f, "bullet.png", bullets);
-        player.setWeapon(assaultRifle);
+        batonMagique = new BatonMagique(300f, 400f, "boule_magique.png", bullets);
+        player.setWeapon(batonMagique);
     }
 
     @Override
