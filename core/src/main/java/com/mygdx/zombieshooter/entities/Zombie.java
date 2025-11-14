@@ -10,19 +10,16 @@ import java.util.Arrays;
 
 public class Zombie {
     private float x, y;
-    private float speed = 40f;
     private int health = 100;
-    private Texture sheet;
-    private Animation<TextureRegion> walkDown, walkLeft, walkRight, walkUp;
+
+    private final Texture sheet;
+    private final Animation<TextureRegion> walkDown, walkLeft, walkRight, walkUp;
     private TextureRegion currentFrame;
+
     private String direction = "down";
     private float stateTime = 0f;
     private boolean active = true;
 
-
-
-    // Attaque
-    private float attackCooldown = 1f;
     private float attackTimer = 0f;
 
     public Zombie(float x, float y) {
@@ -65,6 +62,7 @@ public class Zombie {
         float dist = (float) Math.sqrt(dx * dx + dy * dy);
 
         if (dist > 1f) {
+            float speed = 40f;
             x += (dx / dist) * speed * delta;
             y += (dy / dist) * speed * delta;
 
@@ -100,6 +98,7 @@ public class Zombie {
 
     // Manage cool down
     public boolean canAttack() {
+        float attackCooldown = 1f;
         return attackTimer >= attackCooldown;
     }
 

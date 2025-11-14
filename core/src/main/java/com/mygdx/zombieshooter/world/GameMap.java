@@ -25,8 +25,7 @@ public class GameMap {
     private final float mapWidth;
     private final float mapHeight;
 
-    // rectangles de collision
-    private final List<Rectangle> collisionRects = new ArrayList<>();
+    final List<Rectangle> collisionRects = new ArrayList<>();
 
     public GameMap() {
         map = new TmxMapLoader().load("maps/map_with_collision.tmx");
@@ -48,23 +47,22 @@ public class GameMap {
 
         viewport = new FitViewport(mapWidth, mapHeight, camera);
 
-        loadCollisionRects("Collisions");
+        loadCollisionRects();
     }
 
-    private void loadCollisionRects(String layerName) {
-        MapLayer layer = map.getLayers().get(layerName);
-
+    // Detect objects
+    public void loadCollisionRects() {
+        MapLayer layer = map.getLayers().get("Collisions");
         for (MapObject obj : layer.getObjects()) {
             if (obj instanceof RectangleMapObject) {
                 Rectangle r = ((RectangleMapObject) obj).getRectangle();
                 collisionRects.add(new Rectangle(r));
             }
         }
-        System.out.println("✔ Collisions chargées : " + collisionRects.size());
     }
 
-    // Stop on rectangles collisions
     public void moveWithCollisions(Rectangle hitbox, float dx, float dy) {
+
         // Move on X
         hitbox.x += dx;
         for (Rectangle r : collisionRects) {
@@ -73,7 +71,6 @@ public class GameMap {
                 else if (dx < 0) hitbox.x = r.x + r.width;
             }
         }
-
         // Move on Y
         hitbox.y += dy;
         for (Rectangle r : collisionRects) {
@@ -95,10 +92,6 @@ public class GameMap {
         renderer.render();
     }
 
-    public void resize(int width, int height) {
-        viewport.update(width, height, true);
-    }
-
     private void clampCameraToMap() {
         float halfW = camera.viewportWidth  * 0.5f * camera.zoom;
         float halfH = camera.viewportHeight * 0.5f * camera.zoom;
@@ -107,12 +100,10 @@ public class GameMap {
     }
 
     public OrthographicCamera getCamera() { return camera; }
-    public Viewport getViewport() { return viewport; }
-
-    public java.util.List<Rectangle> getCollisionRects() { return collisionRects; }
 
     public void dispose() {
         renderer.dispose();
         map.dispose();
     }
+
 }

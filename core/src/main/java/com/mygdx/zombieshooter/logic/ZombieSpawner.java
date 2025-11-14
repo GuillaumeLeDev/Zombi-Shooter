@@ -12,16 +12,14 @@ import java.util.Vector;
 public class ZombieSpawner {
 
     private final List<Vector2> spawnPoints = new ArrayList<>();
-    private Random random = new Random();
+    private final Random random = new Random();
     private final List<Zombie> zombies = new ArrayList<>();
-
     private float spawnTimer = 0f;
     private float spawnInterval = 2f; // un zombie toutes les 2 secondes
     private int maxZombies = 50;
 
     public ZombieSpawner() {
         initSpawnPoints();
-        //initSpawnRandom(); Permet de créer des zombies dès le départ du jeu
     }
 
     public List<Zombie> getZombies() {
@@ -61,7 +59,6 @@ public class ZombieSpawner {
     }
 
     // Spawn Zombie
-
     private void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
         zombies.add(new Zombie(spawnPos.x,spawnPos.y ));

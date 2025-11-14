@@ -1,24 +1,22 @@
 package com.mygdx.zombieshooter.entities;
 
-import com.badlogic.gdx.Graphics;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.mygdx.zombieshooter.entities.enums.State;
 
-public abstract class Character {
-    int x, y;
-    boolean isAlive = true;
 
-    public Character(){
-        this.x = x;
-        this.y = y;
-        this.isAlive = isAlive;
-    }
+public interface Character {
+    void render(SpriteBatch batch);
+    boolean isAlive();
+    void takeDamage(int dmg);
+    int getDamage();
+    int getHealth();
+    float getX();
+    float getY();
+    State getState();
+    void setState(State majState);
+    void dispose();
+    void loadSheet(String path, int nbSprite);
+    boolean onMove();
+    boolean isAttack();
 
-    public void draw(Graphics g){
-    }
-
-    public void takeDamage(){
-    }
-
-    public void update(){
-
-    }
 }
