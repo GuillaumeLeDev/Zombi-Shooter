@@ -63,7 +63,7 @@ public class ZombieSpawner {
 
     // Spawn Zombie
 
-    private void spawnZombie(){
+    public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
         zombies.add(new Zombie(spawnPos.x,spawnPos.y ));
         }
