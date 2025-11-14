@@ -25,8 +25,7 @@ public class PlayScreen implements Screen {
     protected final SpriteBatch batch;
     private final HUD hud;
     private final GameMap map;
-
-    private  Player player;
+    private final Player player;
     private final ZombieSpawner ZombieSpawner;
 
     private final List<Bullet> bullets;
@@ -52,12 +51,13 @@ public class PlayScreen implements Screen {
     public void show() {
     }
 
+
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        player.update(delta, map.getCamera());
+        player.update(delta, map.getCamera(), map);
 
         for (int i = bullets.size() - 1; i >= 0; i--) {
             Bullet b = bullets.get(i);

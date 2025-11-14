@@ -23,7 +23,6 @@ public class MainMenuScreen implements Screen {
         this.font = new BitmapFont();
         this.layout = new GlyphLayout();
 
-        // Musique de fond
         this.music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);

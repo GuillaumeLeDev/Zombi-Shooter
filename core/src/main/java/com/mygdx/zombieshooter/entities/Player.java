@@ -7,14 +7,17 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.mygdx.zombieshooter.entities.enums.AttackType;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.interfaces.Attacker;
 import com.mygdx.zombieshooter.entities.interfaces.Character;
+import com.mygdx.zombieshooter.world.GameMap;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public abstract class Player implements Character, Attacker {
     private float x, y, speed;
@@ -34,17 +37,22 @@ public abstract class Player implements Character, Attacker {
     //Gestion de vie
     private int health = 100;
     private boolean alive = true;
+    private final Rectangle hitbox;
 
     public Player(float startX, float startY,String path_IDLE, int nbSprite_IDLE, int health, int speed) {
         this.x = startX;
         this.y = startY;
-        this.speed = 100f;
         // A modifier pour passer sur un enum
         this.direction = "right";
         this.health = health;
         this.speed = speed;
         this.path_IDLE = path_IDLE;
         this.nbSprite_IDLE = nbSprite_IDLE;
+
+        float width = 24f;
+        float height = 16f;
+
+        hitbox = new Rectangle(x, y, width, height);
 
         loadSheet(path_IDLE, nbSprite_IDLE);
     }
@@ -64,28 +72,38 @@ public abstract class Player implements Character, Attacker {
         this.weapon = weapon;
     }
 
-    public void update(float delta, OrthographicCamera camera) {
+    public void update(float delta, OrthographicCamera camera, GameMap map) {
         if (!alive) return;
 
+        // Pour gestion des collisions
         stateTime += delta;
         move = false;
 
+        float dx = 0;
+        float dy = 0;
+
+        // Control
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            x -= speed * delta;
+            dx -= speed * delta;
             move = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            x += speed * delta;
+            dx += speed * delta;
             move = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
-            y += speed * delta;
+            dy += speed * delta;
             move = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-            y -= speed * delta;
+            dy -= speed * delta;
             move = true;
         }
+
+        map.moveWithCollisions(hitbox, dx, dy);
+
+        x = hitbox.x;
+        y = hitbox.y;
 
         if (onAttack) {
             attackTimer -= delta;
@@ -250,6 +268,9 @@ public abstract class Player implements Character, Attacker {
 
         stateTime = 0f;
         currentFrame = walkRight.getKeyFrame(0);
+    }
+    public Rectangle getHitbox() {
+        return hitbox;
     }
 
     @Override
