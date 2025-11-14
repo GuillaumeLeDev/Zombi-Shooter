@@ -1,0 +1,39 @@
+package com.mygdx.zombieshooter.entities.player;
+
+import com.mygdx.zombieshooter.entities.Player;
+import com.mygdx.zombieshooter.entities.enums.State;
+
+public class Joueur1 extends Player {
+    public Joueur1() {
+        super(100, 100, "Gangsters_1/Idle_2.png", 10, 100, 100);
+    }
+
+    protected void onStateChanged(State majState){
+
+        switch (majState) {
+            case IDLE:
+                loadSheet("Gangsters_1/Idle_2.png", 10);
+                break;
+
+            case RUN:
+                loadSheet("Gangsters_1/Run.png", 10);
+                break;
+
+            case MELEE:
+                loadSheet("Gangsters_1/Shot.png", 4);
+                break;
+
+            case HURT:
+                loadSheet("Gangsters_1/Hurt.png", 5);
+                break;
+
+            case DEAD:
+                loadSheet("Gangsters_1/Dead.png", 5);
+                break;
+
+            case RELOAD:
+                loadSheet("Gangsters_1/Recharge.png",17);
+                break;
+        }
+    }
+}

@@ -1,39 +1,37 @@
 package com.mygdx.zombieshooter.entities;
 
-public class Weapon {
+import com.mygdx.zombieshooter.entities.enums.AttackType;
+import com.mygdx.zombieshooter.entities.interfaces.Attacker;
+
+public abstract class Weapon {
     protected int damage;
-    protected float bulletSpeed;
-    protected float range;
     protected float cooldown;
-    protected String path;
+    private float timer = 0f;
 
-    private float timeLastShot;
-
-    public Weapon(int damage, float bulletSpeed, float range, float cooldown, String path){
+    public Weapon(int damage, float cooldown){
         this.damage = damage;
-        this.bulletSpeed = bulletSpeed;
-        this.range =range;
-        this.cooldown =cooldown;
-        this.path = path;
+        this.cooldown = cooldown;
     }
 
     public void update(float delta){
-        timeLastShot += delta;
+        if (timer > 0f) {
+            timer -= delta;
+        };
     }
 
-    public boolean canShoot(){
-        return timeLastShot >=1f / cooldown;
+    public boolean canAttack(){
+        return timer <= 0f;
     }
 
-    public Bullet tryShoot(float startX, float startY, float cibleX, float cibleY){
-        if (!canShoot()){
-            return null;
-        }
-        timeLastShot = 0f;
-        return new Bullet(startX, startY, cibleX, cibleY, damage, bulletSpeed, path, range);
+    public void resetCooldown(){
+        timer = cooldown;
     }
+
+    public abstract void attack(Attacker attacker, float originX, float originY, float targetX, float targetY, AttackType type);
 
     public int getDamage() {
         return damage;
     }
+
+    public void dispose(){};
 }
