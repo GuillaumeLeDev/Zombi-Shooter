@@ -9,11 +9,14 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.mygdx.zombieshooter.entities.enums.AttackType;
 import com.mygdx.zombieshooter.entities.enums.State;
+import com.mygdx.zombieshooter.entities.interfaces.Attacker;
+import com.mygdx.zombieshooter.entities.interfaces.Character;
 
 import java.util.Arrays;
 
-public abstract class Player implements Character {
+public abstract class Player implements Character, Attacker {
     private float x, y, speed;
     private String direction;
     private float stateTime;
@@ -91,6 +94,23 @@ public abstract class Player implements Character {
             }
         }
 
+        if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+
+            if (weapon != null && canAttack()) {
+                Vector3 mouse = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
+                camera.unproject(mouse);
+
+                float originX = this.getX() + 60;
+                float originY = this.getY()+ 18;
+
+                weapon.attack(this, originX, originY, mouse.x, mouse.y, AttackType.NORMAL);
+
+                onAttack = true;
+                attackTimer = 0.5f;
+            }
+        }
+
+
         State stateOK;
         if (onAttack) {
             stateOK = State.MELEE;
@@ -163,21 +183,7 @@ public abstract class Player implements Character {
 
     }
 
-    public Bullet shoot(float cibleX, float cibleY){
-        if (weapon == null) return null;
 
-        float X = x + 30;
-        float Y = y +15;
-
-        Bullet b = weapon.tryShoot(X, Y, cibleX, cibleY);
-
-        if (b != null) {
-            onAttack = true;
-            attackTimer = 0.50f;
-        }
-
-        return b;
-    }
 
     public void render(SpriteBatch batch) {
         if (alive) {
@@ -246,6 +252,22 @@ public abstract class Player implements Character {
     @Override
     public boolean isAttack() {
         return onAttack;
+    }
+
+    @Override
+    public boolean canAttack() {
+        return weapon != null && weapon.canAttack();
+    }
+
+    @Override
+    public void resetAttack() {
+        if(weapon != null){
+            weapon.resetCooldown();
+        }
+    }
+
+    public Weapon getWeapon() {
+        return weapon;
     }
 
 }

@@ -7,10 +7,11 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.mygdx.zombieshooter.entities.enums.State;
+import com.mygdx.zombieshooter.entities.interfaces.Character;
 
 import java.util.Arrays;
 
-public abstract class Enemy implements Character{
+public abstract class Enemy implements Character {
     private float x, y;
     private float speed = 40f;
     private int health = 100;

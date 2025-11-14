@@ -4,15 +4,17 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.mygdx.zombieshooter.entities.*;
 import com.mygdx.zombieshooter.world.GameMap;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import com.mygdx.zombieshooter.Main;
-import com.mygdx.zombieshooter.entities.Player;
-import com.mygdx.zombieshooter.entities.Zombie;
 import com.mygdx.zombieshooter.logic.ZombieSpawner;
 import com.mygdx.zombieshooter.ui.HUD;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class PlayScreen implements Screen {
@@ -24,6 +26,9 @@ public class PlayScreen implements Screen {
     private  Player player;
     private final ZombieSpawner ZombieSpawner;
 
+    private final List<Bullet> bullets;
+    private AssaultRifle assaultRifle;
+
     public PlayScreen(Main game) {
         this.game = game;
 
@@ -31,7 +36,11 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Player(100, 100, "Gangsters_1/Idle_2.png", 10);
+        player = new Joueur1();
+        bullets = new ArrayList<>();
+
+        assaultRifle = new AssaultRifle(500f, 600f, "bullet.png", bullets);
+        player.setWeapon(assaultRifle);
     }
 
     @Override
@@ -45,33 +54,42 @@ public class PlayScreen implements Screen {
 
         player.update(delta, map.getCamera());
 
-        game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
+        for (int i = bullets.size() - 1; i >= 0; i--) {
+            Bullet b = bullets.get(i);
+            b.update(delta);
+            if (!b.isActive()) {
+                bullets.remove(i);
+            }
+        }
+
+        ZombieSpawner.update(delta);
+
+        game.batch.setProjectionMatrix(map.getCamera().combined);
         map.render();
+
+        game.batch.begin();
+
+        player.render(game.batch);
+
+        for (Enemy z : ZombieSpawner.getZombies()) {
+            z.render(game.batch);
+        }
+
+        for (Bullet b : bullets) {
+            b.render(game.batch);
+        }
+
+        game.batch.end();
+
+        game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         hud.render();
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             game.setScreen(new MainMenuScreen(game));
             dispose();
         }
-
-        ZombieSpawner.update(delta);
-
-        game.batch.begin();
-
-        // Draw entities
-        player.render(game.batch);
-
-        game.batch.end();
-
-
-        // Affiche Zombies
-        game.batch.begin();
-        for (Zombie z : ZombieSpawner.getZombies()) {
-            z.render((SpriteBatch) game.batch);
-        }
-        game.batch.end();
-
     }
+
 
 
     @Override
@@ -93,5 +111,15 @@ public class PlayScreen implements Screen {
     @Override
     public void dispose() {
         map.dispose();
+        batch.dispose();
+        hud.dispose();
+
+        if(assaultRifle !=null){
+            assaultRifle.dispose();
+        }
+    }
+
+    public GameMap getMap(){
+        return map;
     }
 }

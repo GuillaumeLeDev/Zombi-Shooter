@@ -8,20 +8,19 @@ public class Bullet {
     private float x, y;
     private float speed = 300f;
     private int damage;
-    private String path;
 
     private float vx, vy;
     private boolean active = true;
     private final Texture texture;
     private float bulletDistance, range;
 
-    public Bullet(float startX, float startY, float cibleX, float cibleY, int damage, float speed, String path, float range) {
+    public Bullet(float startX, float startY, float cibleX, float cibleY, int damage, float speed,Texture texture ,float range) {
         this.x = startX;
         this.y = startY;
         this.damage = damage;
         this.speed = speed;
-        this.path = path;
         this.range = range;
+        this.texture =texture;
 
         float dx = cibleX - startX;
         float dy = cibleY - startY;
@@ -34,8 +33,6 @@ public class Bullet {
             vx = 0;
             vy = 0;
         }
-
-        this.texture = new Texture(this.path);
     }
 
     public void update(float delta) {
@@ -59,7 +56,6 @@ public class Bullet {
     }
 
     public void dispose() {
-        texture.dispose();
     }
 
     public Rectangle getBounds() {

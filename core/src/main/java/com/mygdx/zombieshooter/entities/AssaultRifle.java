@@ -1,0 +1,47 @@
+package com.mygdx.zombieshooter.entities;
+
+import com.badlogic.gdx.graphics.Texture;
+import com.mygdx.zombieshooter.entities.enums.AttackType;
+import com.mygdx.zombieshooter.entities.interfaces.Attacker;
+import java.util.List;
+
+public class AssaultRifle extends Weapon {
+
+    private float speed;
+    private float range;
+    private Texture texture;
+    private final List<Bullet> bullets;
+
+    public AssaultRifle(float speed, float range, String path, List<Bullet> bullets) {
+        super(30, 0.3f);
+        this.speed = speed;
+        this.range = range;
+        this.bullets = bullets;
+
+        this.texture = new Texture(path);
+    }
+
+    @Override
+    public void attack(Attacker attacker, float originX, float originY, float targetX, float targetY, AttackType type) {
+        if(!canAttack()) return;
+
+        resetCooldown();
+
+        switch (type){
+            case NORMAL:
+                Bullet normal = new Bullet(originX, originY, targetX, targetY, damage, speed, texture, range);
+                bullets.add(normal);
+                break;
+
+            //Ajouter si on veut mettre des attaques special tt ça
+                /*case SPECIAL:
+                Bullet special = new Bullet(originX, originY, targetX, targetY, damage, speed, texture, range);
+                bullets.add(special);
+                break;*/
+        }
+    }
+
+    public void dispose(){
+        texture.dispose();
+    }
+}

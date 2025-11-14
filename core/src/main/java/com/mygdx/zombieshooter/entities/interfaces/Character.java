@@ -1,8 +1,7 @@
-package com.mygdx.zombieshooter.entities;
+package com.mygdx.zombieshooter.entities.interfaces;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.entities.enums.State;
-
 
 public interface Character {
     void render(SpriteBatch batch);
