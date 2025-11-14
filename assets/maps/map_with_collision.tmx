@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.1-99-gec89c545" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="4">
+<map version="1.10" tiledversion="1.11.1-99-gec89c545" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="18">
  <tileset firstgid="1" name="Dungeon_Tileset" tilewidth="32" tileheight="32" columns="16" tilecount="256">
-   <image source="tileset/Dungeon_Tileset.png" width="512" height="512"/>
- </tileset>
+    <image source="tileset/Dungeon_Tileset.png" width="512" height="512"/>
+  </tileset>
  <layer id="2" name="Terrain" width="30" height="20">
   <data encoding="csv">
 1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,
@@ -55,5 +55,18 @@
   <object id="1" x="162.143" y="481.228" width="28.6135" height="126.593"/>
   <object id="2" x="482.095" y="2.60123" width="27.7465" height="189.023"/>
   <object id="3" x="674.586" y="416.197" width="28.6135" height="222.839"/>
+  <object id="4" x="-1.9181" y="0.959049" width="16.3038" height="629.136"/>
+  <object id="5" x="0.959049" y="609.955" width="125.635" height="29.7305"/>
+  <object id="6" x="11.5086" y="-0.959049" width="700.105" height="15.3448"/>
+  <object id="7" x="711.614" y="0.959049" width="88.2325" height="12.4676"/>
+  <object id="8" x="833.413" y="2.87715" width="121.799" height="11.5086"/>
+  <object id="9" x="944.663" y="16.3038" width="14.3857" height="624.341"/>
+  <object id="10" x="473.77" y="608.996" width="470.893" height="29.7305"/>
+  <object id="11" x="160.161" y="609.955" width="316.486" height="30.6896"/>
+  <object id="12" x="169.803" y="-146.856"/>
+  <object id="13" x="169.803" y="-146.856"/>
+  <object id="14" x="169.803" y="-146.856"/>
+  <object id="15" x="299.832" y="-342.665"/>
+  <object id="16" x="299.832" y="-342.665"/>
  </objectgroup>
 </map>

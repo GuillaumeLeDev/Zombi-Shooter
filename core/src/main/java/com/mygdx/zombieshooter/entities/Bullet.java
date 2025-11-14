@@ -7,20 +7,19 @@ import com.badlogic.gdx.math.Rectangle;
 public class Bullet {
     private float x, y;
     private float speed = 300f;
-    private int damage;
-    private String path;
+    private final int damage;
 
-    private float vx, vy;
+    private final float vx, vy;
     private boolean active = true;
     private final Texture texture;
-    private float bulletDistance, range;
+    private float bulletDistance;
+    private final float range;
 
     public Bullet(float startX, float startY, float cibleX, float cibleY, int damage, float speed, String path, float range) {
         this.x = startX;
         this.y = startY;
         this.damage = damage;
         this.speed = speed;
-        this.path = path;
         this.range = range;
 
         float dx = cibleX - startX;
@@ -35,7 +34,7 @@ public class Bullet {
             vy = 0;
         }
 
-        this.texture = new Texture(this.path);
+        this.texture = new Texture(path);
     }
 
     public void update(float delta) {
@@ -47,7 +46,6 @@ public class Bullet {
         if (bulletDistance >= range){
             active = false;
         }
-
     }
 
     public void render(SpriteBatch batch) {

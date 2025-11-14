@@ -29,9 +29,7 @@ public class Weapon {
         if (!canShoot()){
             return null;
         }
-
         timeLastShot = 0f;
-
         return new Bullet(startX, startY, cibleX, cibleY, damage, bulletSpeed, path, range);
     }
 

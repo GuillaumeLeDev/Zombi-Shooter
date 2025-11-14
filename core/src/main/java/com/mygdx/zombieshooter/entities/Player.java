@@ -7,14 +7,19 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.mygdx.zombieshooter.entities.enums.State;
+import com.mygdx.zombieshooter.world.GameMap;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public class Player implements Character {
-    private float x, y, speed;
+
+    private float x, y;
+    private final float speed;
     private String direction;
     private float stateTime;
     private Texture sheet;
@@ -22,53 +27,57 @@ public class Player implements Character {
     private TextureRegion currentFrame;
     private Weapon weapon;
     private State state = State.IDLE;
-    private String path;
-    private int nbSprite;
     private boolean move = false;
     private boolean onAttack = false;
     private float attackTimer = 0f;
-
-    //Gestion de vie
     private int health = 100;
     private boolean alive = true;
+    private final Rectangle hitbox;
 
     public Player(float startX, float startY, String path, int nbSprite) {
         this.x = startX;
         this.y = startY;
         this.speed = 100f;
-        // A modifier pour passer sur un enum
         this.direction = "right";
-        this.path = path;
-
         loadSheet(path, nbSprite);
+        float width = 24f;
+        float height = 16f;
+
+        hitbox = new Rectangle(x, y, width, height);
     }
 
-    public void setWeapon(Weapon weapon) {
-        this.weapon = weapon;
-    }
-
-    public void update(float delta, OrthographicCamera camera) {
+    public void update(float delta, OrthographicCamera camera, GameMap map) {
         if (!alive) return;
 
+        // Pour gestion des collisions
         stateTime += delta;
         move = false;
 
+        float dx = 0;
+        float dy = 0;
+
+        // Control
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            x -= speed * delta;
+            dx -= speed * delta;
             move = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            x += speed * delta;
+            dx += speed * delta;
             move = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
-            y += speed * delta;
+            dy += speed * delta;
             move = true;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-            y -= speed * delta;
+            dy -= speed * delta;
             move = true;
         }
+
+        map.moveWithCollisions(hitbox, dx, dy);
+
+        x = hitbox.x;
+        y = hitbox.y;
 
         if (onAttack) {
             attackTimer -= delta;
@@ -76,6 +85,7 @@ public class Player implements Character {
                 onAttack = false;
             }
         }
+
 
         State stateOK;
         if (onAttack) {
@@ -85,7 +95,6 @@ public class Player implements Character {
         } else {
             stateOK = State.IDLE;
         }
-
         if (stateOK != state) {
             setState(stateOK);
         }
@@ -98,12 +107,8 @@ public class Player implements Character {
 
         boolean left;
 
-        if(direction == "left"){
-            left = true;
-        } else {
-            left = false;
-        }
-
+        // Au lieu de "If" en java
+        left = Objects.equals(direction, "left");
 
         if (state == State.MELEE) {
             if (left) {
@@ -126,6 +131,7 @@ public class Player implements Character {
         }
     }
 
+    // Control with mouse
     private void updateDirection(OrthographicCamera camera){
         Vector3 souris = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
         camera.unproject(souris);
@@ -137,10 +143,6 @@ public class Player implements Character {
         float dy = souris.y - Y;
 
         float angle = MathUtils.atan2(dy, dx)*MathUtils.radiansToDegrees;
-
-        System.out.println(angle);
-
-        //A supprimer les up et down
 
         if (angle >=0 && angle<=90 ){
             direction = "right";
@@ -156,17 +158,14 @@ public class Player implements Character {
 
     public Bullet shoot(float cibleX, float cibleY){
         if (weapon == null) return null;
-
         float X = x + 30;
         float Y = y +15;
 
         Bullet b = weapon.tryShoot(X, Y, cibleX, cibleY);
-
         if (b != null) {
             onAttack = true;
             attackTimer = 0.50f;
         }
-
         return b;
     }
 
@@ -201,9 +200,7 @@ public class Player implements Character {
     }
 
     public void setState(State majState){
-
         if (this.state == majState) return;
-
         this.state = majState;
 
         switch (majState) {
@@ -240,9 +237,7 @@ public class Player implements Character {
     }
 
     public void loadSheet(String path, int nbSprite) {
-
         if (sheet != null) sheet.dispose();
-
         sheet = new Texture(path);
 
         TextureRegion[][] tmp = TextureRegion.split(sheet, 128, 128);
@@ -262,6 +257,9 @@ public class Player implements Character {
 
         stateTime = 0f;
         currentFrame = walkRight.getKeyFrame(0);
+    }
+    public Rectangle getHitbox() {
+        return hitbox;
     }
 
     @Override

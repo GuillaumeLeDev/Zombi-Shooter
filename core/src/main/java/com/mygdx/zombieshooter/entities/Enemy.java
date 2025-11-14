@@ -9,23 +9,18 @@ import com.mygdx.zombieshooter.entities.enums.State;
 import java.util.Arrays;
 
 public class Enemy implements Character{
-    private float x, y;
-    private float speed = 40f;
+    private final float x;
+    private final float y;
     private int health = 100;
     private Texture sheet;
-    private Animation<TextureRegion> walkDown, walkLeft, walkRight, walkUp;
     private TextureRegion currentFrame;
-    private String direction = "right";
     private float stateTime = 0f;
     private boolean alive = true;
-    private String path;
-    private int nbSprite;
-    private int damage;
-    private int hitBox;
-    private int score;
+    private final int damage;
+    private final int hitBox;
+    private final int score;
     private State state = State.IDLE;
     private boolean move = false;
-    private boolean onAttack = false;
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
 
@@ -33,10 +28,7 @@ public class Enemy implements Character{
         this.x = x;
         this.y = y;
         this.health = health;
-        this.speed = speed;
         this.attackCooldown = attackCooldown;
-        this.nbSprite = nbSprite;
-        this.path = path;
         this.damage = damage;
         this.hitBox = hitBox;
         this.score = score;
@@ -91,14 +83,14 @@ public class Enemy implements Character{
         TextureRegion[][] tmp = TextureRegion.split(sheet, 128, 128);
         TextureRegion[] frames = tmp[0];
 
-        walkRight = new Animation<>(0.1f, Arrays.copyOfRange(frames, 0, nbSprite));
+        Animation<TextureRegion> walkRight = new Animation<>(0.1f, Arrays.copyOfRange(frames, 0, nbSprite));
 
         TextureRegion[] leftFrames = new TextureRegion[nbSprite];
         for (int i = 0; i < nbSprite; i++) {
             leftFrames[i] = new TextureRegion(frames[i]);
             leftFrames[i].flip(true, false);
         }
-        walkLeft = new Animation<>(0.1f, leftFrames);
+        Animation<TextureRegion> walkLeft = new Animation<>(0.1f, leftFrames);
 
         walkLeft.setPlayMode(Animation.PlayMode.LOOP);
         walkRight.setPlayMode(Animation.PlayMode.LOOP);
@@ -114,7 +106,7 @@ public class Enemy implements Character{
 
     @Override
     public boolean isAttack() {
-        return onAttack;
+        return false;
     }
 
     public int getDamage(){
@@ -149,4 +141,11 @@ public class Enemy implements Character{
         return state;
     }
 
+    public float getStateTime() {
+        return stateTime;
+    }
+
+    public void setStateTime(float stateTime) {
+        this.stateTime = stateTime;
+    }
 }
