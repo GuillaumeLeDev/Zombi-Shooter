@@ -55,6 +55,26 @@ public abstract class Enemy implements Character {
         attackTimer += delta;
         move =false;
 
+        float attackRange = 30f;
+
+        // Déplacement
+        float dx  = playerX - getX();
+        float dy  = playerY -  getY();
+        float dist = (float) Math.sqrt(dx*dx + dy*dy);
+
+        if (dist > 1){
+            x += (dx / dist) * speed * delta;
+            y += (dy / dist) * speed * delta;
+
+            if (Math.abs(dx) > Math.abs(dy)) {
+                direction = (dx > 0) ? "right" : "left";}
+        }
+        if (dist > 1f) {
+            setState(com.mygdx.zombieshooter.entities.enums.State.RUN);
+        } else {
+            setState(com.mygdx.zombieshooter.entities.enums.State.IDLE);
+        }
+
         State newState;
         if (onAttack) {
             newState = State.MELEE;
@@ -191,8 +211,5 @@ public abstract class Enemy implements Character {
     public State getState(){
         return state;
     }
-
-
-
 
 }

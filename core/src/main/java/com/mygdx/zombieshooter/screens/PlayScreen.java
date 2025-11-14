@@ -13,6 +13,9 @@ import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import com.mygdx.zombieshooter.Main;
+import com.mygdx.zombieshooter.entities.Player;
+import com.mygdx.zombieshooter.entities.Zombie;
+import com.mygdx.zombieshooter.entities.Enemy;
 import com.mygdx.zombieshooter.logic.ZombieSpawner;
 import com.mygdx.zombieshooter.ui.HUD;
 
@@ -93,8 +96,38 @@ public class PlayScreen implements Screen {
             game.setScreen(new MainMenuScreen(game));
             dispose();
         }
-    }
 
+        ZombieSpawner.update(delta);
+
+        //Affichage
+        game.batch.begin();
+        player.render(game.batch);
+        game.batch.end();
+
+
+        // Affiche Zombies
+        game.batch.begin();
+        for (Enemy z : ZombieSpawner.getZombies()) {
+            z.render((SpriteBatch) game.batch);
+        }
+        game.batch.end();
+        // Récupère le déplacement du joueur pour le zombie et le fait se déplacer
+
+        for (Enemy z : ZombieSpawner.getZombies()) {
+            z.update(delta, player.getX(), player.getY());
+
+            float dx = z.getX() - player.getX();
+            float dy = z.getY() - player.getY();
+            float dist = (float) Math.sqrt(dx * dx + dy * dy);
+
+            // Attaque du zombie
+            if (dist < 30 && z.canAttack()) {
+                player.takeDamage(10);
+                z.resetAttack();
+            }
+        }
+
+    }
 
 
     @Override

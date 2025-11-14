@@ -2,6 +2,8 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
+import com.mygdx.zombieshooter.entities.Zombie;
+import com.mygdx.zombieshooter.entities.Enemy;
 import com.mygdx.zombieshooter.entities.enemy.ZombieE;
 
 import java.util.ArrayList;
@@ -61,7 +63,7 @@ public class ZombieSpawner {
 
     // Spawn Zombie
 
-    private void spawnZombie(){
+    public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
         homeless.add(new ZombieE(spawnPos.x, spawnPos.y) {
         });
