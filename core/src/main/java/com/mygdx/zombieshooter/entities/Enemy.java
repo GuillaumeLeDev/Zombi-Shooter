@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.interfaces.Character;
+import com.badlogic.gdx.math.Rectangle;
 
 import java.util.Arrays;
 
@@ -33,8 +34,9 @@ public abstract class Enemy implements Character {
     private boolean onAttack = false;
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
+    private int range;
 
-    public Enemy(float x, float y, String path, int nbSprite, int health, float speed, float attackCooldown, int damage, int score) {
+    public Enemy(float x, float y, String path, int nbSprite, int health, float speed, float attackCooldown, int damage, int score, int range) {
         this.x = x;
         this.y = y;
         this.health = health;
@@ -44,6 +46,8 @@ public abstract class Enemy implements Character {
         this.path = path;
         this.damage = damage;
         this.score = score;
+        this.range = range;
+
 
         loadSheet(path, nbSprite);
     }
@@ -54,25 +58,22 @@ public abstract class Enemy implements Character {
         stateTime += delta;
         attackTimer += delta;
         move =false;
-
-        float attackRange = 30f;
+        onAttack = false;
 
         // Déplacement
         float dx  = playerX - getX();
         float dy  = playerY -  getY();
         float dist = (float) Math.sqrt(dx*dx + dy*dy);
 
-        if (dist > 1){
+        if (dist > range){
             x += (dx / dist) * speed * delta;
             y += (dy / dist) * speed * delta;
+            move = true;
 
             if (Math.abs(dx) > Math.abs(dy)) {
                 direction = (dx > 0) ? "right" : "left";}
-        }
-        if (dist > 1f) {
-            setState(com.mygdx.zombieshooter.entities.enums.State.RUN);
         } else {
-            setState(com.mygdx.zombieshooter.entities.enums.State.IDLE);
+            onAttack = true;
         }
 
         State newState;
@@ -130,6 +131,7 @@ public abstract class Enemy implements Character {
         if (this.health <= 0) {
             alive = false;
         }
+
     }
 
     public boolean canAttack() {
@@ -211,5 +213,25 @@ public abstract class Enemy implements Character {
     public State getState(){
         return state;
     }
+
+    public int getRange(){
+        return range;
+    }
+
+    public Rectangle getHitbox() {
+        return new Rectangle(x +16, y, 16, 24);
+    }
+
+    public Rectangle getAttackHitbox(){
+        Rectangle body = getHitbox();
+
+        if (direction == "right"){
+            return new Rectangle(body.x + body.width, body.y, range, body.height);
+        } else {
+            return new Rectangle(body.x - range, body.y, range, body.height);
+        }
+
+    }
+
 
 }

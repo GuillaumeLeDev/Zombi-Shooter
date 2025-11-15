@@ -2,7 +2,6 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
-import com.mygdx.zombieshooter.entities.Zombie;
 import com.mygdx.zombieshooter.entities.Enemy;
 import com.mygdx.zombieshooter.entities.enemy.ZombieE;
 

@@ -15,7 +15,7 @@ public class AssaultRifle extends Weapon {
     private final List<Bullet> bullets;
 
     public AssaultRifle(float speed, float range, String path, List<Bullet> bullets) {
-        super(30, 0.1f);
+        super(30, 0.1f, 10, 0.3f, 15);
         this.speed = speed;
         this.range = range;
         this.bullets = bullets;
@@ -27,19 +27,16 @@ public class AssaultRifle extends Weapon {
     public void attack(Attacker attacker, float originX, float originY, float targetX, float targetY, AttackType type) {
         if(!canAttack()) return;
 
-        resetCooldown();
-
         switch (type){
-            case NORMAL:
-                Bullet normal = new Bullet(originX, originY, targetX, targetY, damage, speed, texture, range);
+            case SHOT:
+                resetBulletCooldown();
+                Bullet normal = new Bullet(originX, originY, targetX, targetY, bulletDamage, speed, texture, range);
                 bullets.add(normal);
                 break;
 
-            //Ajouter si on veut mettre des attaques special tt ça
-                /*case SPECIAL:
-                Bullet special = new Bullet(originX, originY, targetX, targetY, damage, speed, texture, range);
-                bullets.add(special);
-                break;*/
+            case MELEE:
+                resetMeleeCooldown();
+
         }
     }
 

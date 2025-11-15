@@ -16,7 +16,7 @@ public class BatonMagique extends Weapon {
     private final List<Bullet> bullets;
 
     public BatonMagique(float speed, float range, String path, List<Bullet> bullets) {
-        super(50, 0.3f);
+        super(50, 0.3f, 20, 0.5f, 15);
         this.speed = speed;
         this.range = range;
         this.bullets = bullets;
@@ -28,11 +28,10 @@ public class BatonMagique extends Weapon {
     public void attack(Attacker attacker, float originX, float originY, float targetX, float targetY, AttackType type) {
         if(!canAttack()) return;
 
-        resetCooldown();
-
         switch (type){
-            case NORMAL:
-                Bullet normal = new Bullet(originX, originY, targetX, targetY, damage, speed, texture, range);
+            case SHOT:
+                resetBulletCooldown();
+                Bullet normal = new Bullet(originX, originY, targetX, targetY, bulletDamage, speed, texture, range);
                 bullets.add(normal);
                 break;
 
