@@ -17,7 +17,6 @@ import com.mygdx.zombieshooter.entities.interfaces.Character;
 import com.mygdx.zombieshooter.world.GameMap;
 
 import java.util.Arrays;
-import java.util.Objects;
 
 public abstract class Player implements Character, Attacker {
     private float x, y, speed;
@@ -29,7 +28,6 @@ public abstract class Player implements Character, Attacker {
     private Weapon weapon;
     protected State state = State.IDLE;
     private String path_IDLE;
-    private int nbSprite_IDLE;
     private boolean move = false;
     private boolean onAttack = false;
     private float attackTimer = 0f;
@@ -47,7 +45,6 @@ public abstract class Player implements Character, Attacker {
         this.health = health;
         this.speed = speed;
         this.path_IDLE = path_IDLE;
-        this.nbSprite_IDLE = nbSprite_IDLE;
 
         float width = 24f;
         float height = 16f;
