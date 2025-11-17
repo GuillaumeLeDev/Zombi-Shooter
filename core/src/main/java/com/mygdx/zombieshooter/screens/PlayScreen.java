@@ -52,13 +52,13 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Samourai();
+        player = new Soldier();
         bullets = new ArrayList<>();
 
 
         katana = new Katana();
         assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
-        player.setWeapon(katana);
+        player.setWeapon(assaultRifle);
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
     }
