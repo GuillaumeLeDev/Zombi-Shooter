@@ -40,7 +40,7 @@ public class PlayScreen implements Screen {
     private AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
-    private boolean debugHitbox = true;
+    private boolean debugHitbox = false;
     private Player player;
     private Cursor crosshair;
     private Katana katana;
@@ -52,13 +52,13 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Soldier();
+        player = new Samourai();
         bullets = new ArrayList<>();
 
 
         katana = new Katana();
         assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
-        player.setWeapon(assaultRifle);
+        player.setWeapon(katana);
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
     }
