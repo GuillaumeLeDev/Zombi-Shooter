@@ -6,12 +6,16 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
-import com.mygdx.zombieshooter.entities.player.Joueur1;
+import com.mygdx.zombieshooter.entities.player.Samourai;
+import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
-import com.mygdx.zombieshooter.entities.weapon.BatonMagique;
+import com.mygdx.zombieshooter.entities.weapon.Katana;
 import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Cursor;
+import com.badlogic.gdx.graphics.Cursor.SystemCursor;
 
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -31,15 +35,15 @@ public class PlayScreen implements Screen {
     protected final SpriteBatch batch;
     private final HUD hud;
     private final GameMap map;
-    private final Player player;
     private final ZombieSpawner ZombieSpawner;
     private final List<Bullet> bullets;
     private AssaultRifle assaultRifle;
-    private BatonMagique batonMagique;
     private int score;
     private final ShapeRenderer debugRenderer;
     private boolean debugHitbox = true;
-
+    private Player player;
+    private Cursor crosshair;
+    private Katana katana;
 
     public PlayScreen(Main game) {
         this.game = game;
@@ -48,17 +52,25 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Joueur1();
+        player = new Soldier();
         bullets = new ArrayList<>();
 
-        assaultRifle = new AssaultRifle(500f, 600f, "bullet.png", bullets);
-        batonMagique = new BatonMagique(300f, 400f, "boule_magique.png", bullets);
+
+        katana = new Katana();
+        assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
         player.setWeapon(assaultRifle);
         debugRenderer = new ShapeRenderer();
+        hud.setHealth(player.getHealth());
     }
 
     @Override
     public void show() {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("crosshair.png"));
+        int X = pixmap.getWidth() / 2;
+        int Y = pixmap.getHeight() / 2;
+        crosshair = Gdx.graphics.newCursor(pixmap, X, Y);
+        Gdx.graphics.setCursor(crosshair);
+        pixmap.dispose();
     }
 
     @Override
@@ -92,6 +104,7 @@ public class PlayScreen implements Screen {
             if (z.isAttack() && z.canAttack()) {
                 if (z.getAttackHitbox().overlaps(player.getHitbox())) {
                     player.takeDamage(z.getDamage());
+                    hud.setHealth(player.getHealth());
                     z.resetAttack();
                 }
             }
@@ -160,17 +173,14 @@ public class PlayScreen implements Screen {
             debugRenderer.end();
         }
 
-
-
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
-        hud.render();
+        hud.render(delta);
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             game.setScreen(new MainMenuScreen(game));
             dispose();
         }
     }
-
 
 
     @Override
@@ -187,6 +197,7 @@ public class PlayScreen implements Screen {
 
     @Override
     public void hide() {
+        Gdx.graphics.setSystemCursor(SystemCursor.Arrow);
     }
 
     @Override
@@ -199,6 +210,10 @@ public class PlayScreen implements Screen {
             assaultRifle.dispose();
         }
         debugRenderer.dispose();
+
+        if (crosshair != null) {
+            crosshair.dispose();
+        }
     }
 
     public GameMap getMap(){
@@ -221,6 +236,7 @@ public class PlayScreen implements Screen {
 
                     if (!e.isAlive()) {
                         score += e.getScore();
+                        hud.setScore(score);
                     }
 
                     b.setActive(false);
@@ -234,6 +250,7 @@ public class PlayScreen implements Screen {
     }
 
     private void playerMeleeAttack() {
+
         if (!player.isAttack()) return;
 
         if (player.isAlreadyHit()) return;
@@ -241,8 +258,11 @@ public class PlayScreen implements Screen {
         Rectangle atk = player.getAttackHitbox();
         List<Enemy> enemies = ZombieSpawner.getZombies();
 
+        boolean hit = false;
+
         for (int i = enemies.size() - 1; i >= 0; i--) {
             Enemy e = enemies.get(i);
+
             if (!e.isAlive()) continue;
 
             if (atk.overlaps(e.getHitbox())) {
@@ -250,11 +270,20 @@ public class PlayScreen implements Screen {
 
                 if (!e.isAlive()) {
                     score += e.getScore();
+                    hud.setScore(score);
                 }
 
-                player.setAlreadyHit(true);
-                break;
+                hit = true;
+
+                if (!(player instanceof Samourai)) {
+                    break;
+                }
             }
         }
+
+        if (hit) {
+            player.setAlreadyHit(true);
+        }
     }
+
 }
