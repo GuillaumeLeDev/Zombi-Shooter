@@ -3,9 +3,9 @@ package com.mygdx.zombieshooter.entities.enemy;
 import com.mygdx.zombieshooter.entities.Enemy;
 import com.mygdx.zombieshooter.entities.enums.State;
 
-public class ZombieE extends Enemy {
-    public ZombieE(float x, float y) {
-        super(x, y, "Homeless_1/Idle_2.png", 11, 100, 40f, 1f, 20, 50);
+public class SDF extends Enemy {
+    public SDF(float x, float y) {
+        super(x, y, "Homeless_1/Idle_2.png", 11, 122, 40f, 1f, 30, 50, 15, 128, 128);
     }
 
     @Override
@@ -21,7 +21,7 @@ public class ZombieE extends Enemy {
                 break;
 
             case MELEE:
-                loadSheet("Homeless_1/Attack_1.png", 5);
+                loadSheet("Homeless_1/Special.png", 13);
                 break;
 
             case HURT:

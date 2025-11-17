@@ -4,15 +4,25 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
-import com.mygdx.zombieshooter.entities.player.Joueur1;
+import com.mygdx.zombieshooter.entities.player.Samourai;
+import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
-import com.mygdx.zombieshooter.entities.weapon.BatonMagique;
+import com.mygdx.zombieshooter.entities.weapon.Katana;
 import com.mygdx.zombieshooter.world.GameMap;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Cursor;
+import com.badlogic.gdx.graphics.Cursor.SystemCursor;
+
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import com.mygdx.zombieshooter.Main;
+import com.mygdx.zombieshooter.entities.Player;
+import com.mygdx.zombieshooter.entities.Enemy;
 import com.mygdx.zombieshooter.logic.ZombieSpawner;
 import com.mygdx.zombieshooter.ui.HUD;
 
@@ -25,12 +35,15 @@ public class PlayScreen implements Screen {
     protected final SpriteBatch batch;
     private final HUD hud;
     private final GameMap map;
-    private final Player player;
     private final ZombieSpawner ZombieSpawner;
-
     private final List<Bullet> bullets;
     private AssaultRifle assaultRifle;
-    private BatonMagique batonMagique;
+    private int score;
+    private final ShapeRenderer debugRenderer;
+    private boolean debugHitbox = false;
+    private Player player;
+    private Cursor crosshair;
+    private Katana katana;
 
     public PlayScreen(Main game) {
         this.game = game;
@@ -39,18 +52,26 @@ public class PlayScreen implements Screen {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Joueur1();
+        player = new Samourai();
         bullets = new ArrayList<>();
 
-        assaultRifle = new AssaultRifle(500f, 600f, "bullet.png", bullets);
-        batonMagique = new BatonMagique(300f, 400f, "boule_magique.png", bullets);
-        player.setWeapon(batonMagique);
+
+        katana = new Katana();
+        assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
+        player.setWeapon(katana);
+        debugRenderer = new ShapeRenderer();
+        hud.setHealth(player.getHealth());
     }
 
     @Override
     public void show() {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("crosshair.png"));
+        int X = pixmap.getWidth() / 2;
+        int Y = pixmap.getHeight() / 2;
+        crosshair = Gdx.graphics.newCursor(pixmap, X, Y);
+        Gdx.graphics.setCursor(crosshair);
+        pixmap.dispose();
     }
-
 
     @Override
     public void render(float delta) {
@@ -68,12 +89,31 @@ public class PlayScreen implements Screen {
         }
 
         ZombieSpawner.update(delta);
+        bulletEnemy();
+        playerMeleeAttack();
+
+        // Déplacement / attaque des zombies
+        for (Enemy z : ZombieSpawner.getZombies()) {
+
+            if (!z.isAlive()) {
+                continue;
+            }
+
+            z.update(delta, player.getX(), player.getY());
+
+            if (z.isAttack() && z.canAttack()) {
+                if (z.getAttackHitbox().overlaps(player.getHitbox())) {
+                    player.takeDamage(z.getDamage());
+                    hud.setHealth(player.getHealth());
+                    z.resetAttack();
+                }
+            }
+        }
 
         game.batch.setProjectionMatrix(map.getCamera().combined);
         map.render();
 
         game.batch.begin();
-
         player.render(game.batch);
 
         for (Enemy z : ZombieSpawner.getZombies()) {
@@ -83,18 +123,64 @@ public class PlayScreen implements Screen {
         for (Bullet b : bullets) {
             b.render(game.batch);
         }
-
         game.batch.end();
 
+        if (debugHitbox) {
+            debugRenderer.setProjectionMatrix(map.getCamera().combined);
+            debugRenderer.begin(ShapeRenderer.ShapeType.Line);
+
+            // Hitbox de la map
+            debugRenderer.setColor(Color.YELLOW);
+            map.mapHitbox(debugRenderer);
+
+            // HItbox enemy corps
+            debugRenderer.setColor(Color.RED);
+            for (Enemy z : ZombieSpawner.getZombies()) {
+                if (!z.isAlive()) continue;
+                com.badlogic.gdx.math.Rectangle r = z.getHitbox();
+                debugRenderer.rect(r.x, r.y, r.width, r.height);
+            }
+
+            // hitboc enemy melee
+            debugRenderer.setColor(Color.ORANGE);
+            for (Enemy z : ZombieSpawner.getZombies()) {
+                if (!z.isAlive()) continue;
+                if (!z.isAttack()) continue;
+                Rectangle atk = z.getAttackHitbox();
+                debugRenderer.rect(atk.x, atk.y, atk.width, atk.height);
+            }
+
+            // HItbox bukket
+            debugRenderer.setColor(Color.GREEN);
+            for (Bullet b : bullets) {
+                if (!b.isActive()) continue;
+                Rectangle r = b.getBounds();
+                debugRenderer.rect(r.x, r.y, r.width, r.height);
+            }
+
+            // hitbox joueur
+            debugRenderer.setColor(Color.BLUE);
+            Rectangle p = player.getHitbox();
+            debugRenderer.rect(p.x, p.y, p.width, p.height);
+
+            //hitbox melee joueur
+            if (player.isAttack()) {
+                debugRenderer.setColor(Color.CYAN);
+                Rectangle atkP = player.getAttackHitbox();
+                debugRenderer.rect(atkP.x, atkP.y, atkP.width, atkP.height);
+            }
+
+            debugRenderer.end();
+        }
+
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
-        hud.render();
+        hud.render(delta);
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             game.setScreen(new MainMenuScreen(game));
             dispose();
         }
     }
-
 
 
     @Override
@@ -111,6 +197,7 @@ public class PlayScreen implements Screen {
 
     @Override
     public void hide() {
+        Gdx.graphics.setSystemCursor(SystemCursor.Arrow);
     }
 
     @Override
@@ -122,9 +209,81 @@ public class PlayScreen implements Screen {
         if(assaultRifle !=null){
             assaultRifle.dispose();
         }
+        debugRenderer.dispose();
+
+        if (crosshair != null) {
+            crosshair.dispose();
+        }
     }
 
     public GameMap getMap(){
         return map;
     }
+
+    private void bulletEnemy(){
+        List<Enemy> enemies = ZombieSpawner.getZombies();
+
+        for (int i = bullets.size() -1; i >=0; i--){
+            Bullet b = bullets.get(i);
+            if (!b.isActive()) continue;
+
+            for (int j = enemies.size() -1; j>=0; j--){
+                Enemy e = enemies.get(j);
+                if (!e.isAlive()) continue;
+
+                if (b.getBounds().overlaps(e.getHitbox())){
+                    e.takeDamage(b.getDamage());
+
+                    if (!e.isAlive()) {
+                        score += e.getScore();
+                        hud.setScore(score);
+                    }
+
+                    b.setActive(false);
+                    bullets.remove(i);
+
+                    break;
+                }
+
+            }
+        }
+    }
+
+    private void playerMeleeAttack() {
+
+        if (!player.isAttack()) return;
+
+        if (player.isAlreadyHit()) return;
+
+        Rectangle atk = player.getAttackHitbox();
+        List<Enemy> enemies = ZombieSpawner.getZombies();
+
+        boolean hit = false;
+
+        for (int i = enemies.size() - 1; i >= 0; i--) {
+            Enemy e = enemies.get(i);
+
+            if (!e.isAlive()) continue;
+
+            if (atk.overlaps(e.getHitbox())) {
+                e.takeDamage(player.getWeapon().getMeleeDamage());
+
+                if (!e.isAlive()) {
+                    score += e.getScore();
+                    hud.setScore(score);
+                }
+
+                hit = true;
+
+                if (!(player instanceof Samourai)) {
+                    break;
+                }
+            }
+        }
+
+        if (hit) {
+            player.setAlreadyHit(true);
+        }
+    }
+
 }

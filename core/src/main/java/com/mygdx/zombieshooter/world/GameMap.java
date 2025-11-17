@@ -12,6 +12,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.Color;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,6 +50,15 @@ public class GameMap {
 
         loadCollisionRects();
     }
+
+    public void mapHitbox(ShapeRenderer shapeRenderer) {
+
+        for (Rectangle r : collisionRects) {
+            shapeRenderer.rect(r.x, r.y, r.width, r.height);
+        }
+
+    }
+
 
     // Detect objects
     public void loadCollisionRects() {
