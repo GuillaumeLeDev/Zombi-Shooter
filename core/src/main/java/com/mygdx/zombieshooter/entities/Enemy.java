@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.interfaces.Character;
 import com.badlogic.gdx.math.Rectangle;
+import com.mygdx.zombieshooter.world.GameMap;
 
 import java.util.Arrays;
 
@@ -57,7 +58,7 @@ public abstract class Enemy implements Character {
         loadSheet(path, nbSprite);
     }
 
-    public void update(float delta, float playerX, float playerY) {
+    public void update(float delta, float playerX, float playerY, GameMap map) {
         if (!alive) return;
 
         stateTime += delta;
@@ -67,6 +68,7 @@ public abstract class Enemy implements Character {
             attackTimer += delta;
             move = false;
             onAttack = false;
+            enemyHurt = false;
 
             // Déplacement
             float dx = playerX - getX();

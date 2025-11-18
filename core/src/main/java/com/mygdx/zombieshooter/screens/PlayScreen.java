@@ -40,7 +40,7 @@ public class PlayScreen implements Screen {
     private AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
-    private boolean debugHitbox = false;
+    private boolean debugHitbox = true;
     private Player player;
     private Cursor crosshair;
     private Katana katana;
@@ -99,7 +99,7 @@ public class PlayScreen implements Screen {
                 continue;
             }
 
-            z.update(delta, player.getX(), player.getY());
+            z.update(delta, player.getX(), player.getY(), map);
 
             if (z.isAttack() && z.canAttack()) {
                 if (z.getAttackHitbox().overlaps(player.getHitbox())) {
