@@ -16,16 +16,21 @@ public class ZombieSpawner {
     private final List<Enemy> enemies = new ArrayList<>();
 
     private float spawnTimer = 0f;
-    private float spawnInterval = 2f; // un zombie toutes les 2 secondes
+    private float spawnInterval = 2f;
     private int maxZombies = 50;
 
     public ZombieSpawner() {
         initSpawnPoints();
-        //initSpawnRandom(); Permet de créer des zombies dès le départ du jeu
     }
 
     public List<Enemy> getZombies() {
         return enemies;
+    }
+
+
+    public void reset() {
+        enemies.clear();
+        spawnTimer = 0;
     }
 
     public void setSpawnInterval(float interval) {
@@ -63,9 +68,16 @@ public class ZombieSpawner {
     // Spawn Zombie
     public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
-        enemies.add(new SDF(spawnPos.x, spawnPos.y));
         enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
 
+    }
+
+    // Vérifier que tous les zombies sont morts
+    public boolean isAllZombiesDead() {
+        for (Enemy z : enemies) {
+            if (z.isAlive()) return false;
+        }
+        return true;
     }
 
     public void update(float delta) {

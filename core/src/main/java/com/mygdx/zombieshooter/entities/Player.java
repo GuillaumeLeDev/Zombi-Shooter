@@ -87,7 +87,6 @@ public abstract class Player implements Character, Attacker {
     }
 
     public void update(float delta, OrthographicCamera camera, GameMap map) {
-
         // Pour gestion des collisions
         stateTime += delta;
 
@@ -138,8 +137,6 @@ public abstract class Player implements Character, Attacker {
             }
 
             map.moveWithCollisions(hitbox, dx, dy);
-
-
                 x = hitbox.x - hitboxX;
                 y = hitbox.y;
 
@@ -359,6 +356,13 @@ public abstract class Player implements Character, Attacker {
 
     public Weapon getWeapon() {
         return weapon;
+    }
+
+    public void setPosition(float x, float y) {
+        this.x = x;
+        this.y = y;
+        this.getHitbox().x = x + hitboxX;
+        this.getHitbox().y = y;
     }
 
     public Rectangle getAttackHitbox() {

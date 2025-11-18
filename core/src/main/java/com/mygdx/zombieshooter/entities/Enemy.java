@@ -20,7 +20,6 @@ public abstract class Enemy implements Character {
     protected TextureRegion currentFrame;
     private String direction = "right";
     private float stateTime = 0f;
-
     private boolean alive = true;
     private String path;
     private int nbSprite;

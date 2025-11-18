@@ -7,8 +7,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
 import com.mygdx.zombieshooter.entities.player.Samourai;
+import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
-import com.mygdx.zombieshooter.entities.weapon.Katana;
 import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Color;
@@ -33,8 +33,8 @@ public class PlayScreen implements Screen {
     private final Main game;
     protected final SpriteBatch batch;
     private final HUD hud;
-    private final GameMap map;
-    private final ZombieSpawner ZombieSpawner;
+    private GameMap map;
+    private ZombieSpawner ZombieSpawner;
     private final List<Bullet> bullets;
     private AssaultRifle assaultRifle;
     private int score;
@@ -42,23 +42,27 @@ public class PlayScreen implements Screen {
     private boolean debugHitbox = false;
     private Player player;
     private Cursor crosshair;
-    private Katana katana;
+
+    private ZombieSpawner zombieSpawner;
+
 
     public PlayScreen(Main game) {
         this.game = game;
         this.batch = new SpriteBatch();
 
-        map = new GameMap();
+        map = new GameMap("maps/map2.tmx");
         hud = new HUD(game.batch);
 
-        player = new Samourai();
+        player = new Soldier();
         ZombieSpawner = new ZombieSpawner();
         bullets = new ArrayList<>();
 
-        katana = new Katana();
         assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
-        player.setWeapon(katana);
+        player.setWeapon(assaultRifle);
         hud.setHealth(player.getHealth());
+
+        zombieSpawner = new ZombieSpawner();
+
 
         debugRenderer = new ShapeRenderer();
     }
@@ -99,7 +103,6 @@ public class PlayScreen implements Screen {
             if (!z.isAlive()) {
                 continue;
             }
-
             z.update(delta, player.getX(), player.getY());
             if (z.isAttack() && z.canAttack()) {
                 if (z.getAttackHitbox().overlaps(player.getHitbox())) {
@@ -124,6 +127,11 @@ public class PlayScreen implements Screen {
             b.render(game.batch);
         }
         game.batch.end();
+
+        // Changer de map si tous les zombies sont morts
+        if (ZombieSpawner.isAllZombiesDead()) {
+            changeMap();
+        }
 
         // Pour debug
         if (debugHitbox) {
@@ -183,6 +191,25 @@ public class PlayScreen implements Screen {
         }
     }
 
+    private void changeMap() {
+        System.out.println(">>> Changement de map !");
+        // Delete previous map
+        map.dispose();
+
+        // Reset enemies
+        zombieSpawner.reset();
+
+        // Load new map
+        map = new GameMap("maps/map2.tmx");
+
+        // New zombie on new level
+        for (int i = 0; i < 20; i++) {
+            zombieSpawner.spawnZombie();
+        }
+        player.setPosition(100, 100);
+    }
+
+
 
     @Override
     public void resize(int width, int height) {
@@ -239,10 +266,8 @@ public class PlayScreen implements Screen {
                         score += e.getScore();
                         hud.setScore(score);
                     }
-
                     b.setActive(false);
                     bullets.remove(i);
-
                     break;
                 }
 

@@ -27,7 +27,7 @@ public class GameMap {
 
     final List<Rectangle> collisionRects = new ArrayList<>();
 
-    public GameMap() {
+    public GameMap(String s) {
         map = new TmxMapLoader().load("maps/map_with_collision.tmx");
 
         float unitScale = 1f;
@@ -71,7 +71,6 @@ public class GameMap {
     }
 
     public void moveWithCollisions(Rectangle hitbox, float dx, float dy) {
-
         // Move on X
         hitbox.x += dx;
         for (Rectangle r : collisionRects) {
@@ -106,6 +105,10 @@ public class GameMap {
         float halfH = camera.viewportHeight * 0.5f * camera.zoom;
         camera.position.x = MathUtils.clamp(camera.position.x, halfW, mapWidth  - halfW);
         camera.position.y = MathUtils.clamp(camera.position.y, halfH, mapHeight - halfH);
+    }
+
+    public void isCleared(){
+        System.out.println("Tous les zombies sont morts");
     }
 
     public OrthographicCamera getCamera() { return camera; }

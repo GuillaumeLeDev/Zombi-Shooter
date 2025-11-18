@@ -32,7 +32,7 @@ public class MainMenuScreen implements Screen {
     @Override
     public void render(float delta) {
         // Clean before display something new
-        Gdx.gl.glClearColor(19f / 255f, 111f / 255f, 99f / 255f, 1f);
+        Gdx.gl.glClearColor(0f/ 255f, 0f / 255f, 0f / 255f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         // Begin
