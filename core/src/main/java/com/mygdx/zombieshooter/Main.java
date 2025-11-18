@@ -5,6 +5,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.screens.MainMenuScreen;
+import com.mygdx.zombieshooter.ui.AudioManger;
 
 import java.util.regex.MatchResult;
 
@@ -16,6 +17,7 @@ public class Main extends Game {
         batch = new SpriteBatch();
         setScreen((Screen) new MainMenuScreen(this));
         batch = new SpriteBatch();
+        AudioManger.init();
 
     }
 
@@ -30,5 +32,6 @@ public class Main extends Game {
         if (getScreen() != null) {
             getScreen().dispose();
         }
+        AudioManger.dispose();
     }
 }

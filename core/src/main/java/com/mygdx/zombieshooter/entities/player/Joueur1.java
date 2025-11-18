@@ -5,7 +5,7 @@ import com.mygdx.zombieshooter.entities.enums.State;
 
 public class Joueur1 extends Player {
     public Joueur1() {
-        super(100, 100, "Gangsters_1/Idle_2.png", 10, 100, 100);
+        super(100, 100, "Gangsters_1/Idle_2.png", 10, 100, 100, 128, 128);
     }
 
     protected void onStateChanged(State majState){
@@ -20,7 +20,7 @@ public class Joueur1 extends Player {
                 break;
 
             case MELEE:
-                loadSheet("Gangsters_1/Shot.png", 4);
+                loadSheet("Gangsters_1/Attack_1.png", 3);
                 break;
 
             case HURT:
@@ -33,6 +33,10 @@ public class Joueur1 extends Player {
 
             case RELOAD:
                 loadSheet("Gangsters_1/Recharge.png",17);
+                break;
+
+            case SHOT:
+                loadSheet("Gangsters_1/Shot.png", 4);
                 break;
         }
     }

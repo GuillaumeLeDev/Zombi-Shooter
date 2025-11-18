@@ -12,15 +12,19 @@ import com.badlogic.gdx.graphics.Color;
 
 public class HUD {
     private final Stage stage;
+    private final Label titleLabel;
+    private final Label scoreLabel;
+    private final Label healthLabel;
 
     public HUD(SpriteBatch batch) {
         Viewport viewport = new FitViewport(800, 480, new OrthographicCamera());
         stage = new Stage(viewport, batch);
 
         BitmapFont font = new BitmapFont();
-        Label titleLabel = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
-        Label scoreLabel = new Label("Score: 0", new Label.LabelStyle(font, Color.WHITE));
-        Label healthLabel = new Label("Vie: 100", new Label.LabelStyle(font, Color.BLUE));
+
+        titleLabel  = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
+        scoreLabel  = new Label("Score: 0",        new Label.LabelStyle(font, Color.WHITE));
+        healthLabel = new Label("Vie: ",        new Label.LabelStyle(font, Color.BLUE));
 
         Table table = new Table();
         table.top();
@@ -38,7 +42,16 @@ public class HUD {
         stage.addActor(table);
     }
 
-    public void render() {
+    public void setScore(int score) {
+        scoreLabel.setText("Score: " + score);
+    }
+
+    public void setHealth(int health) {
+        healthLabel.setText("Vie: " + health);
+    }
+
+    public void render(float delta) {
+        stage.act(delta);
         stage.draw();
     }
 
@@ -50,3 +63,4 @@ public class HUD {
         return stage;
     }
 }
+

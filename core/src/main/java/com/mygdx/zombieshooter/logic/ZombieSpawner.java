@@ -2,7 +2,8 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
-import com.mygdx.zombieshooter.entities.enemy.ZombieE;
+import com.mygdx.zombieshooter.entities.enemy.SDF;
+import com.mygdx.zombieshooter.entities.enemy.ZombieWild;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,7 @@ public class ZombieSpawner {
 
     private final List<Vector2> spawnPoints = new ArrayList<>();
     private Random random = new Random();
-    private final List<Enemy> homeless = new ArrayList<>();
+    private final List<Enemy> enemies = new ArrayList<>();
 
     private float spawnTimer = 0f;
     private float spawnInterval = 2f; // un zombie toutes les 2 secondes
@@ -24,7 +25,7 @@ public class ZombieSpawner {
     }
 
     public List<Enemy> getZombies() {
-        return homeless;
+        return enemies;
     }
 
     public void setSpawnInterval(float interval) {
@@ -38,7 +39,7 @@ public class ZombieSpawner {
     //Premier spawn
     private void initSpawnRandom() {
         for (int i = 0; i < 20; i++) {
-            if (homeless.size() < maxZombies){
+            if (enemies.size() < maxZombies){
                 spawnZombie();
             }
         }
@@ -60,12 +61,12 @@ public class ZombieSpawner {
     }
 
     // Spawn Zombie
-
-    private void spawnZombie(){
+    public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
-        homeless.add(new ZombieE(spawnPos.x, spawnPos.y) {
-        });
-        }
+        enemies.add(new SDF(spawnPos.x, spawnPos.y));
+        enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
+
+    }
 
     public void update(float delta) {
         if (delta <= 0) return;
@@ -76,7 +77,7 @@ public class ZombieSpawner {
 
             spawnTimer = 0f;
 
-            if (homeless.size() < maxZombies){
+            if (enemies.size() < maxZombies){
                 spawnZombie();
             }
         }

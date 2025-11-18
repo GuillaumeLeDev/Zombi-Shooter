@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.interfaces.Character;
+import com.badlogic.gdx.math.Rectangle;
 
 import java.util.Arrays;
 
@@ -29,12 +30,16 @@ public abstract class Enemy implements Character {
 
     protected State state = State.IDLE;
     private boolean move = false;
+    private boolean enemyHurt= false;
 
     private boolean onAttack = false;
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
+    private int range;
+    private int tildWith;
+    private int tildHeight;
 
-    public Enemy(float x, float y, String path, int nbSprite, int health, float speed, float attackCooldown, int damage, int score) {
+    public Enemy(float x, float y, String path, int nbSprite, int health, float speed, float attackCooldown, int damage, int score, int range, int tildWith, int tildHeight) {
         this.x = x;
         this.y = y;
         this.health = health;
@@ -44,6 +49,10 @@ public abstract class Enemy implements Character {
         this.path = path;
         this.damage = damage;
         this.score = score;
+        this.range = range;
+        this.tildWith = tildWith;
+        this.tildHeight = tildHeight;
+
 
         loadSheet(path, nbSprite);
     }
@@ -52,50 +61,76 @@ public abstract class Enemy implements Character {
         if (!alive) return;
 
         stateTime += delta;
-        attackTimer += delta;
-        move =false;
 
-        State newState;
-        if (onAttack) {
-            newState = State.MELEE;
-        } else if (move) {
-            newState = State.RUN;
-        } else {
-            newState = State.IDLE;
-        }
+        if(this.isAlive()) {
 
-        if (newState != state) {
-            setState(newState);
-        }
+            attackTimer += delta;
+            move = false;
+            onAttack = false;
 
-        boolean left;
+            // Déplacement
+            float dx = playerX - getX();
+            float dy = playerY - getY();
+            float dist = (float) Math.sqrt(dx * dx + dy * dy);
 
-        if(direction == "left"){
-            left = true;
-        } else {
-            left = false;
-        }
+            if (dist > range) {
+                x += (dx / dist) * speed * delta;
+                y += (dy / dist) * speed * delta;
+                move = true;
 
-        if (state == State.MELEE) {
-            if (left) {
-                currentFrame = walkLeft.getKeyFrame(stateTime, false);
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    direction = (dx > 0) ? "right" : "left";
+                }
             } else {
-                currentFrame = walkRight.getKeyFrame(stateTime, false);
+                onAttack = true;
             }
-        } else if (state == State.RUN) {
-            if (left) {
-                currentFrame = walkLeft.getKeyFrame(stateTime, true);
+
+            State newState;
+            if (enemyHurt) {
+                newState = State.HURT;
+            } else if (onAttack) {
+                newState = State.MELEE;
+            } else if (move) {
+                newState = State.RUN;
             } else {
-                currentFrame = walkRight.getKeyFrame(stateTime, true);
+                newState = State.IDLE;
+            }
+
+            if (newState != state) {
+                setState(newState);
+            }
+
+            boolean left;
+
+            if (direction == "left") {
+                left = true;
+            } else {
+                left = false;
+            }
+
+            if (state == State.MELEE) {
+                if (left) {
+                    currentFrame = walkLeft.getKeyFrame(stateTime, false);
+                } else {
+                    currentFrame = walkRight.getKeyFrame(stateTime, false);
+                }
+            } else if (state == State.RUN) {
+                if (left) {
+                    currentFrame = walkLeft.getKeyFrame(stateTime, true);
+                } else {
+                    currentFrame = walkRight.getKeyFrame(stateTime, true);
+                }
+            } else {
+                if (left) {
+                    currentFrame = walkLeft.getKeyFrame(stateTime, true);
+                } else {
+                    currentFrame = walkRight.getKeyFrame(stateTime, true);
+                }
             }
         } else {
-            if (left) {
-                currentFrame = walkLeft.getKeyFrame(stateTime, true);
-            } else {
-                currentFrame = walkRight.getKeyFrame(stateTime, true);
-            }
+            setState(State.DEAD);
+            currentFrame = walkRight.getKeyFrame(stateTime, false);
         }
-
     }
 
     protected abstract void onStateChanged(State newState);
@@ -110,6 +145,8 @@ public abstract class Enemy implements Character {
         if (this.health <= 0) {
             alive = false;
         }
+        enemyHurt = true;
+
     }
 
     public boolean canAttack() {
@@ -136,7 +173,7 @@ public abstract class Enemy implements Character {
 
         sheet = new Texture(path);
 
-        TextureRegion[][] tmp = TextureRegion.split(sheet, 128, 128);
+        TextureRegion[][] tmp = TextureRegion.split(sheet, tildWith, tildHeight);
         TextureRegion[] frames = tmp[0];
 
         walkRight = new Animation<>(0.1f, Arrays.copyOfRange(frames, 0, nbSprite));
@@ -192,7 +229,24 @@ public abstract class Enemy implements Character {
         return state;
     }
 
+    public int getRange(){
+        return range;
+    }
 
+    public Rectangle getHitbox() {
+        return new Rectangle(x +16, y, 16, 24);
+    }
+
+    public Rectangle getAttackHitbox(){
+        Rectangle body = getHitbox();
+
+        if (direction == "right"){
+            return new Rectangle(body.x + body.width, body.y, range, body.height);
+        } else {
+            return new Rectangle(body.x - range, body.y, range, body.height);
+        }
+
+    }
 
 
 }
