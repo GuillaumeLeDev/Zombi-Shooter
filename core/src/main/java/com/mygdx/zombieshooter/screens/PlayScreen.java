@@ -40,13 +40,23 @@ public class PlayScreen implements Screen {
     private AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
-    private boolean debugHitbox = false;
+    private boolean debugHitbox = true;
     private Player player;
     private Cursor crosshair;
     private Katana katana;
 
+    //Variables pour Menu pause
+    int state;
+    static final int GAME_READY = 0;
+    static final int GAME_RESUME = 1;
+    static final int GAME_PAUSE = 2;
+    static final int GAME_LEVEL_END= 3;
+    static final int GAME_OVER = 4;
+
+
     public PlayScreen(Main game) {
         this.game = game;
+        state = GAME_READY;
 
         this.batch = new SpriteBatch();
         map = new GameMap();
@@ -61,23 +71,52 @@ public class PlayScreen implements Screen {
         player.setWeapon(katana);
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
+
+
     }
 
-    @Override
-    public void show() {
-        Pixmap pixmap = new Pixmap(Gdx.files.internal("crosshair.png"));
-        int X = pixmap.getWidth() / 2;
-        int Y = pixmap.getHeight() / 2;
-        crosshair = Gdx.graphics.newCursor(pixmap, X, Y);
-        Gdx.graphics.setCursor(crosshair);
-        pixmap.dispose();
+    public void update (float deltaTime) {
+        if (deltaTime > 0.1f) deltaTime = 0.1f;
+
+        switch (state) {
+            case GAME_READY:
+                updateReady();
+                break;
+            case GAME_RESUME:
+                updateRunning(deltaTime);
+                break;
+            case GAME_PAUSE:
+                updatePaused();
+                break;
+//            case GAME_LEVEL_END:
+//                updateLevelEnd();
+//                break;
+//            case GAME_OVER:
+//                updateGameOver();
+//                break;
+        }
     }
 
-    @Override
-    public void render(float delta) {
-        Gdx.gl.glClearColor(0, 0, 0, 1);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+    //Permet de quitter le menu pause
+    private void updatePaused () {
+        if  (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            state = GAME_RESUME;
+            return;
+        }
 
+    }
+
+    private void updateReady () {
+        if (Gdx.input.justTouched()) {
+            state = GAME_RESUME;
+        }
+    }
+    //Permet de pauser le jeu
+    private void updateRunning (float delta) {
+            if  (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                state = GAME_PAUSE;
+                return;
+            }
         player.update(delta, map.getCamera(), map);
 
         for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -87,7 +126,6 @@ public class PlayScreen implements Screen {
                 bullets.remove(i);
             }
         }
-
         ZombieSpawner.update(delta);
         bulletEnemy();
         playerMeleeAttack();
@@ -109,6 +147,25 @@ public class PlayScreen implements Screen {
                 }
             }
         }
+    }
+
+    @Override
+    public void show() {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal("crosshair.png"));
+        int X = pixmap.getWidth() / 2;
+        int Y = pixmap.getHeight() / 2;
+        crosshair = Gdx.graphics.newCursor(pixmap, X, Y);
+        Gdx.graphics.setCursor(crosshair);
+        pixmap.dispose();
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        //Permet de mettre le render en pause
+        update(delta);
 
         game.batch.setProjectionMatrix(map.getCamera().combined);
         map.render();
@@ -123,6 +180,11 @@ public class PlayScreen implements Screen {
         for (Bullet b : bullets) {
             b.render(game.batch);
         }
+
+        //Si on veut écrire un message ou un écran pause, c'est ici
+//         if (state == GAME_PAUSE){
+//
+//         }
         game.batch.end();
 
         if (debugHitbox) {
@@ -176,10 +238,7 @@ public class PlayScreen implements Screen {
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         hud.render(delta);
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            game.setScreen(new MainMenuScreen(game));
-            dispose();
-        }
+
     }
 
 
