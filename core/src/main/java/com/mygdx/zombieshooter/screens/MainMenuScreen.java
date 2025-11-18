@@ -31,18 +31,18 @@ public class MainMenuScreen implements Screen {
 
     @Override
     public void render(float delta) {
+        // Clean before display something new
         Gdx.gl.glClearColor(19f / 255f, 111f / 255f, 99f / 255f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
+        // Begin
         game.batch.begin();
-
-        // Center content
         float imgX = (Gdx.graphics.getWidth() - background.getWidth()) / 2f;
         float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
         game.batch.draw(background, imgX, imgY);
 
         // Blink effect
-        float alpha = (float) Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
+        float blink = (float) Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
 
         // Start Game
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
@@ -57,15 +57,14 @@ public class MainMenuScreen implements Screen {
         layout.setText(font, pressEchap);
         float quitX = (Gdx.graphics.getWidth() - layout.width) / 2f;
         float quitY = enterY - 180;
-        font.setColor(22f / 255f, 219f / 255f, 101f / 255f, alpha);
+        font.setColor(22f / 255f, 219f / 255f, 101f / 255f, blink);
         font.draw(game.batch, layout, quitX, quitY);
 
         game.batch.end();
 
-        // Keyboard control
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            game.setScreen(new PlayScreen(game));
-
+        // Keyboard controls
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                game.setScreen(new PlayScreen(game));
             if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
                 System.out.println("Fermeture du jeu.");
                 Gdx.app.exit();
