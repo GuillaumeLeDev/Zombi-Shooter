@@ -12,7 +12,6 @@ import com.badlogic.gdx.graphics.Color;
 
 public class HUD {
     private final Stage stage;
-    private final Label titleLabel;
     private final Label scoreLabel;
     private final Label healthLabel;
 
@@ -22,9 +21,9 @@ public class HUD {
 
         BitmapFont font = new BitmapFont();
 
-        titleLabel  = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
-        scoreLabel  = new Label("Score: 0",        new Label.LabelStyle(font, Color.WHITE));
-        healthLabel = new Label("Vie: ",        new Label.LabelStyle(font, Color.BLUE));
+        Label titleLabel = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
+        scoreLabel  = new Label("Score: 0", new Label.LabelStyle(font, Color.WHITE));
+        healthLabel = new Label("Vie: ", new Label.LabelStyle(font, Color.BLUE));
 
         Table table = new Table();
         table.top();

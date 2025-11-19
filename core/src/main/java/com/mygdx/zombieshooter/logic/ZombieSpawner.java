@@ -13,12 +13,28 @@ public class ZombieSpawner {
     private final List<Vector2> spawnPoints = new ArrayList<>();
     private final Random random = new Random();
     private final List<Enemy> enemies = new ArrayList<>();
+
     private float spawnTimer = 0f;
     private final int maxZombies = 1;
 
     public ZombieSpawner() {
         initSpawnPoints();
     }
+
+    public void spawnEnemy(String type) {
+        Vector2 pos = getRandomSpawnPoint();
+
+        switch (type) {
+            case "zombie":
+                enemies.add(new ZombieWild(pos.x, pos.y));
+                break;
+
+            case "homeless":
+                enemies.add(new SDF(pos.x, pos.y));
+                break;
+        }
+    }
+
 
     public List<Enemy> getZombies() {
         return enemies;
@@ -77,10 +93,6 @@ public class ZombieSpawner {
         if (spawnTimer >= spawnInterval) {
 
             spawnTimer = 0f;
-
-            if (enemies.isEmpty()){
-                spawnZombie();
-            }
         }
     }
 }

@@ -19,11 +19,11 @@ public class MainMenuScreen implements Screen {
 
     public MainMenuScreen(Main game) {
         this.game = game;
-        this.background = new Texture("menu_bg.jpg");
+        this.background = new Texture("images/background.png");
         this.font = new BitmapFont();
         this.layout = new GlyphLayout();
 
-        this.music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
+        this.music = Gdx.audio.newMusic(Gdx.files.internal("sound/menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);
         music.play();

@@ -4,6 +4,10 @@
  <tileset firstgid="257" source="fichier tsx/TX Tileset Grass.tsx"/>
  <tileset firstgid="321" source="fichier tsx/TX Props with Shadow.tsx"/>
  <tileset firstgid="577" source="fichier tsx/TX Plant with Shadow.tsx"/>
+  <properties>
+     <property name="enemyType" value="homeless"/>
+     <property name="enemyCount" type="int" value="10"/>
+   </properties>
  <layer id="4" name="sol" width="30" height="20">
   <data encoding="csv">
 265,319,316,291,316,270,280,310,272,308,295,269,320,300,268,261,257,274,257,318,316,313,299,287,278,285,313,316,314,265,

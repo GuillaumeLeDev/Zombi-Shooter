@@ -3,17 +3,17 @@ package com.mygdx.zombieshooter.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
 import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
+import com.mygdx.zombieshooter.entities.weapon.Katana;
+import com.mygdx.zombieshooter.ui.TransitionManager;
 import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Cursor.SystemCursor;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -41,9 +41,15 @@ public class PlayScreen implements Screen {
     private Cursor crosshair;
 
     // Fader pour changement de map
-    private float transitionAlpha = 0f;
-    private boolean transitioning = false;
-    private String nextMapPath;
+    private final TransitionManager transitionManager;
+    private boolean mapChanged = false;
+    private int currentMap = 0;
+    private final String[] maps = {
+        "maps/map_with_collision.tmx",
+        "maps/map_WereWolf.tmx",
+        "maps/map_with_collision.tmx",
+        "maps/map_WereWolf.tmx",
+    };
 
     public PlayScreen(Main game, String path) {
         this.game = game;
@@ -51,11 +57,12 @@ public class PlayScreen implements Screen {
 
         map = new GameMap(path);
         hud = new HUD(game.batch);
-
         player = new Soldier();
+
+        // Spawn enemies depends on map
         ZombieSpawner = new ZombieSpawner();
-        for (int i = 0; i < 20; i++) {
-            ZombieSpawner.spawnZombie();
+        for (int i = 0; i < map.enemyCount; i++) {
+            ZombieSpawner.spawnEnemy(map.enemyType);
         }
 
         bullets = new ArrayList<>();
@@ -63,6 +70,8 @@ public class PlayScreen implements Screen {
         assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
         player.setWeapon(assaultRifle);
         hud.setHealth(player.getHealth());
+
+        transitionManager = new TransitionManager("images/background.png");
 
         debugRenderer = new ShapeRenderer();
     }
@@ -82,7 +91,6 @@ public class PlayScreen implements Screen {
     public void render(float delta) {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
         player.update(delta, map.getCamera(), map);
 
         // Manage bullet position, remove if not active
@@ -127,12 +135,12 @@ public class PlayScreen implements Screen {
         }
         game.batch.end();
 
-        // Changer de map si tous les zombies sont morts
-        if (ZombieSpawner.isAllZombiesDead()) {
+        if (!mapChanged && ZombieSpawner.isAllZombiesDead()) {
+            mapChanged = true;
             changeMap();
         }
 
-        // Pour debug
+        // Pour debug des collisions
         boolean debugHitbox = false;
         if (debugHitbox) {
             debugRenderer.setProjectionMatrix(map.getCamera().combined);
@@ -185,6 +193,10 @@ public class PlayScreen implements Screen {
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         hud.render(delta);
 
+        // transition fade
+        transitionManager.update(delta);
+        transitionManager.render(game.batch);
+
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             game.setScreen(new MainMenuScreen(game));
             dispose();
@@ -192,23 +204,21 @@ public class PlayScreen implements Screen {
     }
 
     private void changeMap() {
-        // Delete previous map
-        map.dispose();
+        currentMap = (currentMap + 1) % maps.length;
 
-        // Reset enemies
-        ZombieSpawner.reset();
+        transitionManager.startTransition("Manche terminée", () -> {
+            map.dispose();
+            map = new GameMap(maps[currentMap]);
 
-        // Load new map
-        map = new GameMap("maps/map_WereWolf.tmx");
+            ZombieSpawner.reset();
+            for (int i = 0; i < map.enemyCount; i++) {
+                ZombieSpawner.spawnEnemy(map.enemyType);
+            }
 
-        // New zombie on new level
-        for (int i = 0; i < 20; i++) {
-            ZombieSpawner.spawnZombie();
-        }
-        player.setPosition(100, 100);
+            player.setPosition(100, 100);
+        });
+
     }
-
-
 
     @Override
     public void resize(int width, int height) {

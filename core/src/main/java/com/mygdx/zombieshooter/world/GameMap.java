@@ -23,8 +23,16 @@ public class GameMap {
 
     final List<Rectangle> collisionRects = new ArrayList<>();
 
+    public String enemyType;
+    public int enemyCount;
+
     public GameMap(String path) {
         map = new TmxMapLoader().load(path);
+
+        // Enemies type and count depends on map
+        MapProperties props = map.getProperties();
+        enemyType = props.get("enemyType", String.class);
+        enemyCount = props.get("enemyCount", Integer.class);
 
         float unitScale = 1f;
         renderer = new OrthogonalTiledMapRenderer(map, unitScale);
@@ -53,7 +61,6 @@ public class GameMap {
 
     }
 
-
     // Detect objects
     public void loadCollisionRects() {
         MapLayer layer = map.getLayers().get("Collisions");
@@ -66,7 +73,6 @@ public class GameMap {
     }
 
     public void moveWithCollisions(Rectangle hitbox, float dx, float dy) {
-        // Move on X
         hitbox.x += dx;
         for (Rectangle r : collisionRects) {
             if (hitbox.overlaps(r)) {
@@ -74,7 +80,6 @@ public class GameMap {
                 else if (dx < 0) hitbox.x = r.x + r.width;
             }
         }
-        // Move on Y
         hitbox.y += dy;
         for (Rectangle r : collisionRects) {
             if (hitbox.overlaps(r)) {
