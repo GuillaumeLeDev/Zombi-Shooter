@@ -60,6 +60,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
         state = GAME_RESUME;
 
         this.batch = new SpriteBatch();
+
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
@@ -108,6 +109,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
         player.update(delta, map.getCamera(), map);
 
+        // Manage bullet position, remove if not active
         for (int i = bullets.size() - 1; i >= 0; i--) {
             Bullet b = bullets.get(i);
             b.update(delta);
@@ -115,6 +117,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
                 bullets.remove(i);
             }
         }
+
         ZombieSpawner.update(delta);
         bulletEnemy();
         playerMeleeAttack();
@@ -177,6 +180,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
             pauseMenu.getStage().draw();
         }
 
+        // Pour debug
         if (debugHitbox) {
             debugRenderer.setProjectionMatrix(map.getCamera().combined);
             debugRenderer.begin(ShapeRenderer.ShapeType.Line);
@@ -185,7 +189,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
             debugRenderer.setColor(Color.YELLOW);
             map.mapHitbox(debugRenderer);
 
-            // HItbox enemy corps
+            // Hitbox enemy corps
             debugRenderer.setColor(Color.RED);
             for (Enemy z : ZombieSpawner.getZombies()) {
                 if (!z.isAlive()) continue;
@@ -193,7 +197,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
                 debugRenderer.rect(r.x, r.y, r.width, r.height);
             }
 
-            // hitboc enemy melee
+            // hitbox enemy melee
             debugRenderer.setColor(Color.ORANGE);
             for (Enemy z : ZombieSpawner.getZombies()) {
                 if (!z.isAlive()) continue;
@@ -202,7 +206,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
                 debugRenderer.rect(atk.x, atk.y, atk.width, atk.height);
             }
 
-            // HItbox bukket
+            // Hitbox bukket
             debugRenderer.setColor(Color.GREEN);
             for (Bullet b : bullets) {
                 if (!b.isActive()) continue;
@@ -230,6 +234,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
 
     }
+
 
     @Override
     public void resize(int width, int height) {
