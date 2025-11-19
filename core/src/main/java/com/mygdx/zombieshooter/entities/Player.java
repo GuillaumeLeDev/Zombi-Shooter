@@ -232,7 +232,6 @@ public abstract class Player implements Character, Attacker {
                 float originY = this.getY() + 24;
 
                 weapon.attack(this, originX, originY, originX, originY, AttackType.MELEE);
-
                 onAttack = true;
                 alreadyHit = false;
             }
@@ -304,7 +303,6 @@ public abstract class Player implements Character, Attacker {
     public void loadSheet(String path, int nbSprite) {
 
         if (sheet != null) sheet.dispose();
-
         sheet = new Texture(path);
 
         TextureRegion[][] tmp = TextureRegion.split(sheet, tildWidht, tildHeight);

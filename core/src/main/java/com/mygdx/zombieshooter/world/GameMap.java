@@ -13,12 +13,12 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class GameMap {
     private final TiledMap map;
-    private final TiledMap map2;
     private final OrthogonalTiledMapRenderer renderer;
     private final OrthographicCamera camera;
 
@@ -26,11 +26,9 @@ public class GameMap {
     private final float mapHeight;
 
     final List<Rectangle> collisionRects = new ArrayList<>();
-    final List<Rectangle> collisionCoffer = new ArrayList<>();
 
     public GameMap() {
         map = new TmxMapLoader().load("maps/map_with_collision.tmx");
-        map2 = new TmxMapLoader().load("maps/map_WereWolf.tmx");
 
         float unitScale = 1f;
         renderer = new OrthogonalTiledMapRenderer(map, unitScale);
@@ -60,11 +58,6 @@ public class GameMap {
 
     }
 
-    public void mapCoffreHitbox(ShapeRenderer shapeRenderer){
-        for (Rectangle r : collisionCoffer) {
-            shapeRenderer.rect(r.x, r.y, r.width, r.height);
-        }
-    }
 
     // Detect objects
     public void loadCollisionRects() {

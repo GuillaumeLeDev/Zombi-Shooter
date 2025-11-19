@@ -76,11 +76,13 @@ public class MainMenuScreen implements Screen {
 
     @Override
     public void render(float delta) {
+        // Clean before display something new
         Gdx.gl.glClearColor(19f / 255f, 111f / 255f, 99f / 255f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         stage.act(delta);
 
+        // Begin
         game.batch.begin();
 
         // Center content
@@ -89,7 +91,7 @@ public class MainMenuScreen implements Screen {
         game.batch.draw(background, imgX, imgY);
 
         // Blink effect
-        float alpha = (float) Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
+        float blink = (float) Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
 
         // Start Game
         String pressEnter = "Appuie sur [ENTRÉE] pour jouer";
@@ -150,7 +152,7 @@ public class MainMenuScreen implements Screen {
         layout.setText(font, pressEchap);
         float quitX = (Gdx.graphics.getWidth() - layout.width) / 2f;
         float quitY = enterY - 50;
-        font.setColor(22f / 255f, 219f / 255f, 101f / 255f, alpha);
+        font.setColor(22f / 255f, 219f / 255f, 101f / 255f, blink);
         font.draw(game.batch, layout, quitX, quitY);
 
         game.batch.end();
