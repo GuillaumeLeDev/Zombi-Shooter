@@ -63,14 +63,9 @@ public class ZombieSpawner {
     }
 
     // Spawn Zombie
-
     public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
-        enemies.add(new SDF(spawnPos.x, spawnPos.y));
         enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
-        enemies.add(new WereWolf(spawnPos.x, spawnPos.y));
-        enemies.add(new Car(spawnPos.x, spawnPos.y));
-
     }
 
     public void update(float delta) {
