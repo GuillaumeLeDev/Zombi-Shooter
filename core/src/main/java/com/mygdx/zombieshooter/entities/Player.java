@@ -389,4 +389,8 @@ public abstract class Player implements Character, Attacker {
         this.alreadyHit = hit;
     }
 
+    public float getSpeed(){
+        return speed;
+    }
+
 }

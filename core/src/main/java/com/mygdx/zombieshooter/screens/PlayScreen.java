@@ -6,6 +6,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
+import com.mygdx.zombieshooter.entities.player.Joueur1;
 import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
@@ -16,10 +17,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Cursor.SystemCursor;
-
-
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import com.mygdx.zombieshooter.Main;
 import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.Enemy;
@@ -45,20 +43,27 @@ public class PlayScreen implements Screen {
     private Cursor crosshair;
     private Katana katana;
 
-    public PlayScreen(Main game) {
+    public PlayScreen(Main game, Player player) {
         this.game = game;
 
         this.batch = new SpriteBatch();
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Samourai();
+        this.player = player;
         bullets = new ArrayList<>();
 
+        if(player instanceof Samourai){
+            katana = new Katana();
+            player.setWeapon(katana);
+        } else if (player instanceof Soldier) {
+            assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
+            player.setWeapon(assaultRifle);
+        } else if (player instanceof  Joueur1) {
+            assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
+            player.setWeapon(assaultRifle);
+        }
 
-        katana = new Katana();
-        assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
-        player.setWeapon(katana);
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
     }

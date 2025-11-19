@@ -1,11 +1,23 @@
 package com.mygdx.zombieshooter.entities.player;
 
+import com.mygdx.zombieshooter.entities.Bullet;
 import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.enums.State;
+import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Soldier extends Player {
+
+    private final List<Bullet> bullets;
+
     public Soldier() {
         super(100, 100, "Soldier_1/Idle.png", 7, 200, 60, 128, 128);
+
+        bullets = new ArrayList<>();
+
+        this.setWeapon(new AssaultRifle(400f, 600f, "bullet.png", bullets));
     }
 
     @Override
