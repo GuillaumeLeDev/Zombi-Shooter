@@ -2,7 +2,9 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
+import com.mygdx.zombieshooter.entities.enemy.Car;
 import com.mygdx.zombieshooter.entities.enemy.SDF;
+import com.mygdx.zombieshooter.entities.enemy.WereWolf;
 import com.mygdx.zombieshooter.entities.enemy.ZombieWild;
 
 import java.util.ArrayList;
@@ -63,9 +65,7 @@ public class ZombieSpawner {
     // Spawn Zombie
     public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
-        enemies.add(new SDF(spawnPos.x, spawnPos.y));
         enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
-
     }
 
     public void update(float delta) {

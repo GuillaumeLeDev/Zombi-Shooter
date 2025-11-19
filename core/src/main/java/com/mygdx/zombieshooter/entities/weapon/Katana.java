@@ -20,7 +20,7 @@ public class Katana extends Weapon {
     private final int coupSpecialRange = 50;
 
     public Katana() {
-        super(0, 0.1f, 15, 0.25f, 40);
+        super(0, 0.1f, 15, 0.5f, 40);
     }
 
     @Override

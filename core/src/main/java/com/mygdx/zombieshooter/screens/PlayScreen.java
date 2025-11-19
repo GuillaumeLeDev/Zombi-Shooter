@@ -6,20 +6,19 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
+import com.mygdx.zombieshooter.entities.player.Joueur1;
 import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
 import com.mygdx.zombieshooter.entities.weapon.Katana;
+import com.mygdx.zombieshooter.entities.weapon.Thomson;
 import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Cursor.SystemCursor;
-
-
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import com.mygdx.zombieshooter.Main;
 import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.Enemy;
@@ -39,13 +38,14 @@ public class PlayScreen implements Screen, PauseMenuListener {
     private final GameMap map;
     private final ZombieSpawner ZombieSpawner;
     private final List<Bullet> bullets;
-    private final AssaultRifle assaultRifle;
+    private  AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
     private boolean debugHitbox = true;
-    private final Player player;
+    private Player player;
     private Cursor crosshair;
-    private final Katana katana;
+    private Thomson thomson;
+    private Katana katana;
 
     //Variables pour Menu pause
     int state;
@@ -55,7 +55,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
     private final PauseMenuUi pauseMenu;
 
 
-    public PlayScreen(Main game) {
+    public PlayScreen(Main game, Player player) {
         this.game = game;
         state = GAME_RESUME;
 
@@ -64,13 +64,20 @@ public class PlayScreen implements Screen, PauseMenuListener {
         map = new GameMap();
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
-        player = new Samourai();
+        this.player = player;
         bullets = new ArrayList<>();
 
+        if(player instanceof Samourai){
+            katana = new Katana();
+            player.setWeapon(katana);
+        } else if (player instanceof Soldier) {
+            assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
+            player.setWeapon(assaultRifle);
+        } else if (player instanceof  Joueur1) {
+            thomson = new Thomson(400f, 450f, "bullet.png", bullets);
+            player.setWeapon(thomson);
+        }
 
-        katana = new Katana();
-        assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
-        player.setWeapon(katana);
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
 
@@ -129,7 +136,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
                 continue;
             }
 
-            z.update(delta, player.getX(), player.getY());
+            z.update(delta, player.getX(), player.getY(), map);
 
             if (z.isAttack() && z.canAttack()) {
                 if (z.getAttackHitbox().overlaps(player.getHitbox())) {
@@ -238,17 +245,14 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
     @Override
     public void resize(int width, int height) {
-
     }
 
     @Override
     public void pause() {
-
     }
 
     @Override
     public void resume() {
-
     }
 
     @Override

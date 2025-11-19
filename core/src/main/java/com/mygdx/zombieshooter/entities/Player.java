@@ -14,9 +14,7 @@ import com.mygdx.zombieshooter.entities.enums.AttackType;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.interfaces.Attacker;
 import com.mygdx.zombieshooter.entities.interfaces.Character;
-import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.world.GameMap;
-
 import java.util.Arrays;
 
 
@@ -319,7 +317,6 @@ public abstract class Player implements Character, Attacker {
         }
         walkLeft = new Animation<>(0.1f, leftFrames);
 
-
         if (this.getState() != State.DEAD) {
             walkLeft.setPlayMode(Animation.PlayMode.LOOP);
             walkRight.setPlayMode(Animation.PlayMode.LOOP);
@@ -388,6 +385,10 @@ public abstract class Player implements Character, Attacker {
 
     public void setAlreadyHit(boolean hit) {
         this.alreadyHit = hit;
+    }
+
+    public float getSpeed(){
+        return speed;
     }
 
 }
