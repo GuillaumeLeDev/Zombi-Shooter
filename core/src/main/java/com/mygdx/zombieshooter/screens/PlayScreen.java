@@ -29,8 +29,10 @@ import com.mygdx.zombieshooter.ui.HUD;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mygdx.zombieshooter.logic.PauseMenuUi;
+import com.mygdx.zombieshooter.logic.PauseMenuUi.PauseMenuListener;
 
-public class PlayScreen implements Screen {
+public class PlayScreen implements Screen, PauseMenuListener {
     private final Main game;
     protected final SpriteBatch batch;
     private final HUD hud;
@@ -47,16 +49,15 @@ public class PlayScreen implements Screen {
 
     //Variables pour Menu pause
     int state;
-    static final int GAME_READY = 0;
     static final int GAME_RESUME = 1;
     static final int GAME_PAUSE = 2;
-    static final int GAME_LEVEL_END= 3;
-    static final int GAME_OVER = 4;
+
+    private final PauseMenuUi pauseMenu;
 
 
     public PlayScreen(Main game) {
         this.game = game;
-        state = GAME_READY;
+        state = GAME_RESUME;
 
         this.batch = new SpriteBatch();
         map = new GameMap();
@@ -72,6 +73,8 @@ public class PlayScreen implements Screen {
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
 
+        pauseMenu = new PauseMenuUi(this);
+
 
     }
 
@@ -79,44 +82,30 @@ public class PlayScreen implements Screen {
         if (deltaTime > 0.1f) deltaTime = 0.1f;
 
         switch (state) {
-            case GAME_READY:
-                updateReady();
-                break;
+
             case GAME_RESUME:
                 updateRunning(deltaTime);
                 break;
             case GAME_PAUSE:
                 updatePaused();
                 break;
-//            case GAME_LEVEL_END:
-//                updateLevelEnd();
-//                break;
-//            case GAME_OVER:
-//                updateGameOver();
-//                break;
         }
     }
 
-    //Permet de quitter le menu pause
     private void updatePaused () {
-        if  (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            state = GAME_RESUME;
-            return;
-        }
-
-    }
-
-    private void updateReady () {
-        if (Gdx.input.justTouched()) {
-            state = GAME_RESUME;
+        pauseMenu.getStage().act(Gdx.graphics.getDeltaTime());
+        if  (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            resumeGame();
         }
     }
     //Permet de pauser le jeu
     private void updateRunning (float delta) {
-            if  (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-                state = GAME_PAUSE;
-                return;
-            }
+
+        if  (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            pauseGame();
+            return;
+        }
+
         player.update(delta, map.getCamera(), map);
 
         for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -181,11 +170,12 @@ public class PlayScreen implements Screen {
             b.render(game.batch);
         }
 
-        //Si on veut écrire un message ou un écran pause, c'est ici
-//         if (state == GAME_PAUSE){
-//
-//         }
         game.batch.end();
+
+        //Affichage Menu pause
+        if (state == GAME_PAUSE) {
+            pauseMenu.getStage().draw();
+        }
 
         if (debugHitbox) {
             debugRenderer.setProjectionMatrix(map.getCamera().combined);
@@ -241,17 +231,19 @@ public class PlayScreen implements Screen {
 
     }
 
-
     @Override
     public void resize(int width, int height) {
+
     }
 
     @Override
     public void pause() {
+
     }
 
     @Override
     public void resume() {
+
     }
 
     @Override
@@ -272,6 +264,10 @@ public class PlayScreen implements Screen {
 
         if (crosshair != null) {
             crosshair.dispose();
+        }
+
+        if(pauseMenu !=null){
+            pauseMenu.dispose();
         }
     }
 
@@ -344,5 +340,30 @@ public class PlayScreen implements Screen {
             player.setAlreadyHit(true);
         }
     }
+
+    @Override
+    public void onResumeClicked() {
+        resumeGame();
+
+    }
+
+    @Override
+    public void onQuitClicked() {
+        game.setScreen(new MainMenuScreen(game));
+        dispose();
+    }
+
+    private void pauseGame(){
+        state = GAME_PAUSE;
+        Gdx.input.setInputProcessor(pauseMenu.getStage());
+        Gdx.graphics.setSystemCursor(SystemCursor.Arrow);
+    }
+
+    private void resumeGame(){
+        state = GAME_RESUME;
+        Gdx.input.setInputProcessor(null);
+        Gdx.graphics.setCursor(crosshair);
+    }
+
 
 }
