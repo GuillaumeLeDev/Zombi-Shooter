@@ -12,7 +12,6 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 public class PauseMenuUi {
 
     private final Stage pauseStage;
-    private final PauseMenuListener listener;
 
     public interface PauseMenuListener {
         void onResumeClicked();
@@ -20,7 +19,6 @@ public class PauseMenuUi {
     }
 
     public PauseMenuUi(PauseMenuListener listener) {
-        this.listener = listener;
 
         pauseStage = new Stage(new ScreenViewport());
         final BitmapFont font = new BitmapFont();

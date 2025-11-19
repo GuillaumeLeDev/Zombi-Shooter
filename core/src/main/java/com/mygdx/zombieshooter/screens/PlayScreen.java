@@ -39,13 +39,13 @@ public class PlayScreen implements Screen, PauseMenuListener {
     private final GameMap map;
     private final ZombieSpawner ZombieSpawner;
     private final List<Bullet> bullets;
-    private AssaultRifle assaultRifle;
+    private final AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
     private boolean debugHitbox = true;
-    private Player player;
+    private final Player player;
     private Cursor crosshair;
-    private Katana katana;
+    private final Katana katana;
 
     //Variables pour Menu pause
     int state;
