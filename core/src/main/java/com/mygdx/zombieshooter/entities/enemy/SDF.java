@@ -5,7 +5,7 @@ import com.mygdx.zombieshooter.entities.enums.State;
 
 public class SDF extends Enemy {
     public SDF(float x, float y) {
-        super(x, y, "Homeless_1/Idle_2.png", 11, 122, 40f, 1f, 30, 50, 15, 128, 128);
+        super(x, y, "Homeless_1/Idle_2.png", 11, 1, 40f, 1f, 30, 50, 15, 128, 128);
     }
 
     @Override
