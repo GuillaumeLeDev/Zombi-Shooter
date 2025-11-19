@@ -63,10 +63,10 @@ public class HUD {
         minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
 
-        timerLabel.setText(String.format("Temps: %02d:%02d", minutes, seconds));
+        timerLabel.setText(String.format("Temps: %02d:%02d", minutes, seconds));*/
         stage.act(delta);
         stage.draw();
-        System.out.println(minutes);*/
+        //System.out.println(minutes);
     }
 
     public void dispose() {
