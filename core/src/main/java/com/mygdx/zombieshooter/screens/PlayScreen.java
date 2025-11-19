@@ -49,12 +49,13 @@ public class PlayScreen implements Screen {
         this.game = game;
 
         this.batch = new SpriteBatch();
+
         map = new GameMap();
         hud = new HUD(game.batch);
-        ZombieSpawner = new ZombieSpawner();
-        player = new Samourai();
-        bullets = new ArrayList<>();
 
+        player = new Samourai();
+        ZombieSpawner = new ZombieSpawner();
+        bullets = new ArrayList<>();
 
         katana = new Katana();
         assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
@@ -65,6 +66,7 @@ public class PlayScreen implements Screen {
 
     @Override
     public void show() {
+        // Target on the map
         Pixmap pixmap = new Pixmap(Gdx.files.internal("crosshair.png"));
         int X = pixmap.getWidth() / 2;
         int Y = pixmap.getHeight() / 2;
@@ -80,6 +82,7 @@ public class PlayScreen implements Screen {
 
         player.update(delta, map.getCamera(), map);
 
+        // Manage bullet position, remove if not active
         for (int i = bullets.size() - 1; i >= 0; i--) {
             Bullet b = bullets.get(i);
             b.update(delta);
@@ -94,7 +97,6 @@ public class PlayScreen implements Screen {
 
         // Déplacement / attaque des zombies
         for (Enemy z : ZombieSpawner.getZombies()) {
-
             if (!z.isAlive()) {
                 continue;
             }
@@ -125,6 +127,7 @@ public class PlayScreen implements Screen {
         }
         game.batch.end();
 
+        // Pour debug
         if (debugHitbox) {
             debugRenderer.setProjectionMatrix(map.getCamera().combined);
             debugRenderer.begin(ShapeRenderer.ShapeType.Line);
@@ -133,7 +136,7 @@ public class PlayScreen implements Screen {
             debugRenderer.setColor(Color.YELLOW);
             map.mapHitbox(debugRenderer);
 
-            // HItbox enemy corps
+            // Hitbox enemy corps
             debugRenderer.setColor(Color.RED);
             for (Enemy z : ZombieSpawner.getZombies()) {
                 if (!z.isAlive()) continue;
@@ -141,7 +144,7 @@ public class PlayScreen implements Screen {
                 debugRenderer.rect(r.x, r.y, r.width, r.height);
             }
 
-            // hitboc enemy melee
+            // hitbox enemy melee
             debugRenderer.setColor(Color.ORANGE);
             for (Enemy z : ZombieSpawner.getZombies()) {
                 if (!z.isAlive()) continue;
@@ -150,7 +153,7 @@ public class PlayScreen implements Screen {
                 debugRenderer.rect(atk.x, atk.y, atk.width, atk.height);
             }
 
-            // HItbox bukket
+            // Hitbox bukket
             debugRenderer.setColor(Color.GREEN);
             for (Bullet b : bullets) {
                 if (!b.isActive()) continue;
