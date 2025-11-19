@@ -10,14 +10,11 @@ import java.util.List;
 import java.util.Random;
 
 public class ZombieSpawner {
-
     private final List<Vector2> spawnPoints = new ArrayList<>();
-    private Random random = new Random();
+    private final Random random = new Random();
     private final List<Enemy> enemies = new ArrayList<>();
-
     private float spawnTimer = 0f;
-    private float spawnInterval = 2f;
-    private int maxZombies = 50;
+    private final int maxZombies = 1;
 
     public ZombieSpawner() {
         initSpawnPoints();
@@ -27,24 +24,15 @@ public class ZombieSpawner {
         return enemies;
     }
 
-
     public void reset() {
         enemies.clear();
         spawnTimer = 0;
     }
 
-    public void setSpawnInterval(float interval) {
-        this.spawnInterval = interval;
-    }
-
-    public void setMaxZombies(int maxZombies) {
-        this.maxZombies = maxZombies;
-    }
-
     //Premier spawn
     private void initSpawnRandom() {
         for (int i = 0; i < 20; i++) {
-            if (enemies.size() < maxZombies){
+            if (enemies.isEmpty()){
                 spawnZombie();
             }
         }
@@ -85,11 +73,12 @@ public class ZombieSpawner {
 
         spawnTimer += delta;
 
+        float spawnInterval = 2f;
         if (spawnTimer >= spawnInterval) {
 
             spawnTimer = 0f;
 
-            if (enemies.size() < maxZombies){
+            if (enemies.isEmpty()){
                 spawnZombie();
             }
         }

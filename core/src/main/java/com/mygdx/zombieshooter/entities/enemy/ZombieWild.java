@@ -6,7 +6,7 @@ import com.mygdx.zombieshooter.ui.AudioManger;
 
 public class ZombieWild extends Enemy {
     public ZombieWild(float x, float y) {
-        super(x, y, "WildZombie/Eating.png", 11, 99, 100f, 1f, 20, 30, 20, 96, 96);
+        super(x, y, "WildZombie/Eating.png", 11, 99, 1f, 1f, 20, 30, 20, 96, 96);
     }
 
     @Override

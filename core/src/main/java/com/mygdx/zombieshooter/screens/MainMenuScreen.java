@@ -64,7 +64,7 @@ public class MainMenuScreen implements Screen {
 
         // Keyboard controls
             if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-                game.setScreen(new PlayScreen(game));
+                game.setScreen(new PlayScreen(game, "maps/map_with_collision.tmx"));
             if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
                 System.out.println("Fermeture du jeu.");
                 Gdx.app.exit();

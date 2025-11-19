@@ -18,10 +18,13 @@ import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.world.GameMap;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 
 public abstract class Player implements Character, Attacker {
-    private float x, y, speed;
+    private float x;
+    private float y;
+    private final float speed;
     private String direction;
     private float stateTime;
     private Texture sheet;
@@ -29,8 +32,6 @@ public abstract class Player implements Character, Attacker {
     protected TextureRegion currentFrame;
     private Weapon weapon;
     protected State state = State.IDLE;
-    private String path_IDLE;
-    private int nbSprite_IDLE;
 
     protected boolean walk = false;
     protected boolean run = false;
@@ -46,8 +47,8 @@ public abstract class Player implements Character, Attacker {
     private boolean alive = true;
     private final Rectangle hitbox;
     private final float hitboxX = 16;
-    private int tildWidht;
-    private int tildHeight;
+    private final int tildWidht;
+    private final int tildHeight;
 
 
     protected boolean alreadyHit = false;
@@ -58,8 +59,6 @@ public abstract class Player implements Character, Attacker {
         this.direction = "right";
         this.health = health;
         this.speed = speed;
-        this.path_IDLE = path_IDLE;
-        this.nbSprite_IDLE = nbSprite_IDLE;
         this.tildWidht = tildWidht;
         this.tildHeight = tildHeight;
 
@@ -100,22 +99,22 @@ public abstract class Player implements Character, Attacker {
 
             // Control
             if (Gdx.input.isKeyPressed(Input.Keys.A) && Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)) {
-                dx -= (speed * 1.25) * delta;
+                dx -= (float) ((speed * 1.25) * delta);
                 run = true;
             }
 
             if (Gdx.input.isKeyPressed(Input.Keys.D) && Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)) {
-                dx += (speed * 1.25) * delta;
+                dx += (float) ((speed * 1.25) * delta);
                 run = true;
             }
 
             if (Gdx.input.isKeyPressed(Input.Keys.W) && Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)) {
-                dy += (speed * 1.25) * delta;
+                dy += (float) ((speed * 1.25) * delta);
                 run = true;
             }
 
             if (Gdx.input.isKeyPressed(Input.Keys.S) && Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)) {
-                dy -= (speed * 1.25) * delta;
+                dy -= (float) ((speed * 1.25) * delta);
                 run = true;
             }
 
@@ -156,25 +155,7 @@ public abstract class Player implements Character, Attacker {
 
             handleAttacks(delta, camera, map);
 
-            State stateOK;
-
-            if (playerHurt) {
-                stateOK = State.HURT;
-            } else if (onAttack) {
-                if (state == State.MELEE || state == State.MELEE2 || state == State.MELEE3 || state == State.PROTECT) {
-                    stateOK = state;
-                } else {
-                    stateOK = State.MELEE;
-                }
-            } else if (shot) {
-                stateOK = State.SHOT;
-            } else if (run) {
-                stateOK = State.RUN;
-            } else if (walk) {
-                stateOK = State.WALK;
-            } else {
-                stateOK = State.IDLE;
-            }
+            State stateOK = getStateOK();
 
             if (stateOK != state) {
                 setState(stateOK);
@@ -186,7 +167,7 @@ public abstract class Player implements Character, Attacker {
                 weapon.update(delta);
             }
 
-            if (direction == "left") {
+            if (Objects.equals(direction, "left")) {
                 currentFrame = walkLeft.getKeyFrame(stateTime, false);
             } else {
                 currentFrame = walkRight.getKeyFrame(stateTime, false);
@@ -195,6 +176,29 @@ public abstract class Player implements Character, Attacker {
             setState(State.DEAD);
             currentFrame = walkRight.getKeyFrame(stateTime, false);
         }
+    }
+
+    private State getStateOK() {
+        State stateOK;
+
+        if (playerHurt) {
+            stateOK = State.HURT;
+        } else if (onAttack) {
+            if (state == State.MELEE || state == State.MELEE2 || state == State.MELEE3 || state == State.PROTECT) {
+                stateOK = state;
+            } else {
+                stateOK = State.MELEE;
+            }
+        } else if (shot) {
+            stateOK = State.SHOT;
+        } else if (run) {
+            stateOK = State.RUN;
+        } else if (walk) {
+            stateOK = State.WALK;
+        } else {
+            stateOK = State.IDLE;
+        }
+        return stateOK;
     }
 
     protected void handleAttacks(float delta, OrthographicCamera camera, GameMap map) {
@@ -208,13 +212,12 @@ public abstract class Player implements Character, Attacker {
                 float originX;
                 float originY;
 
-                if (direction == "left") {
+                if (Objects.equals(direction, "left")) {
                     originX = this.getX() + 10;
-                    originY = this.getY() + 15;
                 } else {
                     originX = this.getX() + 20;
-                    originY = this.getY() + 15;
                 }
+                originY = this.getY() + 15;
 
                 weapon.attack(this, originX, originY, mouse.x, mouse.y, AttackType.SHOT);
 
@@ -263,11 +266,7 @@ public abstract class Player implements Character, Attacker {
     }
 
     public void render(SpriteBatch batch) {
-        if (alive) {
-            batch.draw(currentFrame, x, y, 48, 48);
-        } else {
-            batch.draw(currentFrame, x, y, 48, 48);
-        }
+        batch.draw(currentFrame, x, y, 48, 48);
     }
 
     public void takeDamage(int amount) {
@@ -288,6 +287,7 @@ public abstract class Player implements Character, Attacker {
     public int getHealth() { return health; }
     public boolean isAlive() { return alive; }
     public String getDirection() {
+    System.out.println(direction);
         return direction;
     }
 
@@ -369,7 +369,7 @@ public abstract class Player implements Character, Attacker {
         Rectangle body = getHitbox();
         float range = this.getWeapon().getMeleeRange();
 
-        if (direction == "left") {
+        if (Objects.equals(direction, "left")) {
             return new Rectangle(
                 body.x - range,
                 body.y,

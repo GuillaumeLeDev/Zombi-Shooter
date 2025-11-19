@@ -8,7 +8,6 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -22,13 +21,10 @@ public class GameMap {
     private final OrthogonalTiledMapRenderer renderer;
     private final OrthographicCamera camera;
 
-    private final float mapWidth;
-    private final float mapHeight;
-
     final List<Rectangle> collisionRects = new ArrayList<>();
 
-    public GameMap(String s) {
-        map = new TmxMapLoader().load("maps/map_with_collision.tmx");
+    public GameMap(String path) {
+        map = new TmxMapLoader().load(path);
 
         float unitScale = 1f;
         renderer = new OrthogonalTiledMapRenderer(map, unitScale);
@@ -39,8 +35,8 @@ public class GameMap {
         int tileW  = p.get("tilewidth", Integer.class);
         int tileH  = p.get("tileheight", Integer.class);
 
-        mapWidth  = tilesX * tileW * unitScale;
-        mapHeight = tilesY * tileH * unitScale;
+        float mapWidth = tilesX * tileW * unitScale;
+        float mapHeight = tilesY * tileH * unitScale;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, mapWidth, mapHeight);
@@ -51,7 +47,6 @@ public class GameMap {
     }
 
     public void mapHitbox(ShapeRenderer shapeRenderer) {
-
         for (Rectangle r : collisionRects) {
             shapeRenderer.rect(r.x, r.y, r.width, r.height);
         }
@@ -89,26 +84,9 @@ public class GameMap {
         }
     }
 
-    public void update(float playerX, float playerY) {
-        camera.position.set(playerX, playerY, 0);
-        clampCameraToMap();
-        camera.update();
-    }
-
     public void render() {
         renderer.setView(camera);
         renderer.render();
-    }
-
-    private void clampCameraToMap() {
-        float halfW = camera.viewportWidth  * 0.5f * camera.zoom;
-        float halfH = camera.viewportHeight * 0.5f * camera.zoom;
-        camera.position.x = MathUtils.clamp(camera.position.x, halfW, mapWidth  - halfW);
-        camera.position.y = MathUtils.clamp(camera.position.y, halfH, mapHeight - halfH);
-    }
-
-    public void isCleared(){
-        System.out.println("Tous les zombies sont morts");
     }
 
     public OrthographicCamera getCamera() { return camera; }

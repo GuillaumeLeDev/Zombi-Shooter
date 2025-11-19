@@ -16,7 +16,6 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Cursor.SystemCursor;
 
-
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import com.mygdx.zombieshooter.Main;
@@ -28,41 +27,42 @@ import com.mygdx.zombieshooter.ui.HUD;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class PlayScreen implements Screen {
     private final Main game;
     protected final SpriteBatch batch;
     private final HUD hud;
     private GameMap map;
-    private ZombieSpawner ZombieSpawner;
+    private final ZombieSpawner ZombieSpawner;
     private final List<Bullet> bullets;
-    private AssaultRifle assaultRifle;
+    private final AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
-    private boolean debugHitbox = false;
-    private Player player;
+    private final Player player;
     private Cursor crosshair;
 
-    private ZombieSpawner zombieSpawner;
+    // Fader pour changement de map
+    private float transitionAlpha = 0f;
+    private boolean transitioning = false;
+    private String nextMapPath;
 
-
-    public PlayScreen(Main game) {
+    public PlayScreen(Main game, String path) {
         this.game = game;
         this.batch = new SpriteBatch();
 
-        map = new GameMap("maps/map2.tmx");
+        map = new GameMap(path);
         hud = new HUD(game.batch);
 
         player = new Soldier();
         ZombieSpawner = new ZombieSpawner();
+        for (int i = 0; i < 20; i++) {
+            ZombieSpawner.spawnZombie();
+        }
+
         bullets = new ArrayList<>();
 
         assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
         player.setWeapon(assaultRifle);
         hud.setHealth(player.getHealth());
-
-        zombieSpawner = new ZombieSpawner();
-
 
         debugRenderer = new ShapeRenderer();
     }
@@ -122,7 +122,6 @@ public class PlayScreen implements Screen {
         for (Enemy z : ZombieSpawner.getZombies()) {
             z.render(game.batch);
         }
-
         for (Bullet b : bullets) {
             b.render(game.batch);
         }
@@ -134,6 +133,7 @@ public class PlayScreen implements Screen {
         }
 
         // Pour debug
+        boolean debugHitbox = false;
         if (debugHitbox) {
             debugRenderer.setProjectionMatrix(map.getCamera().combined);
             debugRenderer.begin(ShapeRenderer.ShapeType.Line);
@@ -192,19 +192,18 @@ public class PlayScreen implements Screen {
     }
 
     private void changeMap() {
-        System.out.println(">>> Changement de map !");
         // Delete previous map
         map.dispose();
 
         // Reset enemies
-        zombieSpawner.reset();
+        ZombieSpawner.reset();
 
         // Load new map
-        map = new GameMap("maps/map2.tmx");
+        map = new GameMap("maps/map_WereWolf.tmx");
 
         // New zombie on new level
         for (int i = 0; i < 20; i++) {
-            zombieSpawner.spawnZombie();
+            ZombieSpawner.spawnZombie();
         }
         player.setPosition(100, 100);
     }
