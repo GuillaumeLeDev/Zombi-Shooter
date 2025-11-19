@@ -17,7 +17,7 @@ public class AssaultRifle extends Weapon {
     private final List<Bullet> bullets;
 
     public AssaultRifle(float speed, float range, String path, List<Bullet> bullets) {
-        super(33, 0.1f, 10, 0.3f, 15);
+        super(20, 0.3f, 10, 0.5f, 15);
         this.speed = speed;
         this.range = range;
         this.bullets = bullets;

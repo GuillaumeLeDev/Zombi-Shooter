@@ -12,7 +12,7 @@ import com.mygdx.zombieshooter.world.GameMap;
 public class Samourai extends Player {
 
     public Samourai() {
-        super(100, 100, "Samurai/Idle.png", 6, 10000, 80, 128, 128);
+        super(100, 100, "Samurai/Idle.png", 6, 100, 80, 128, 128);
 
     }
 

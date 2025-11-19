@@ -11,6 +11,7 @@ import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
 import com.mygdx.zombieshooter.entities.weapon.Katana;
+import com.mygdx.zombieshooter.entities.weapon.Thomson;
 import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Color;
@@ -42,6 +43,7 @@ public class PlayScreen implements Screen {
     private Player player;
     private Cursor crosshair;
     private Katana katana;
+    private Thomson thomson;
 
     public PlayScreen(Main game, Player player) {
         this.game = game;
@@ -60,8 +62,8 @@ public class PlayScreen implements Screen {
             assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
             player.setWeapon(assaultRifle);
         } else if (player instanceof  Joueur1) {
-            assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
-            player.setWeapon(assaultRifle);
+            thomson = new Thomson(400f, 450f, "bullet.png", bullets);
+            player.setWeapon(thomson);
         }
 
         debugRenderer = new ShapeRenderer();

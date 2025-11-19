@@ -33,7 +33,10 @@ public abstract class Weapon {
     public void resetBulletCooldown(){
         timer = bulletCooldown;
     }
-    public void resetMeleeCooldown(){ timer = meleeCooldown; }
+
+    public void resetMeleeCooldown(){
+        timer = meleeCooldown;
+    }
 
     public abstract void attack(Attacker attacker, float originX, float originY, float targetX, float targetY, AttackType type);
 
