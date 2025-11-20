@@ -3,7 +3,7 @@ package com.mygdx.zombieshooter.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
 import com.mygdx.zombieshooter.entities.player.Joueur1;
@@ -12,12 +12,14 @@ import com.mygdx.zombieshooter.entities.player.Soldier;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
 import com.mygdx.zombieshooter.entities.weapon.Katana;
 import com.mygdx.zombieshooter.entities.weapon.Thomson;
+import com.mygdx.zombieshooter.ui.TransitionManager;
 import com.mygdx.zombieshooter.world.GameMap;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Cursor.SystemCursor;
+
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.zombieshooter.Main;
 import com.mygdx.zombieshooter.entities.Player;
@@ -35,7 +37,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
     private final Main game;
     protected final SpriteBatch batch;
     private final HUD hud;
-    private final GameMap map;
+    private GameMap map;
     private final ZombieSpawner ZombieSpawner;
     private final List<Bullet> bullets;
     private  AssaultRifle assaultRifle;
@@ -55,25 +57,39 @@ public class PlayScreen implements Screen, PauseMenuListener {
     private final PauseMenuUi pauseMenu;
 
 
-    public PlayScreen(Main game, Player player) {
-        this.game = game;
+    public PlayScreen(Main game, Player player, String path) {
+        // Fader pour changement de map
+        private final TransitionManager transitionManager;
+        private boolean mapChanged = false;
+        private int currentMap = 0;
+        private final String[] maps = {
+            "maps/map_with_collision.tmx",
+            "maps/map_WereWolf.tmx",
+            "maps/map_with_collision.tmx",
+            "maps/map_WereWolf.tmx",
+        };
+            this.game = game;
         state = GAME_RESUME;
 
         this.batch = new SpriteBatch();
 
-        map = new GameMap();
+        map = new GameMap(path);
         hud = new HUD(game.batch);
         ZombieSpawner = new ZombieSpawner();
         this.player = player;
+        for (int i = 0; i < map.enemyCount; i++) {
+            ZombieSpawner.spawnEnemy(map.enemyType);
+        }
+
         bullets = new ArrayList<>();
 
-        if(player instanceof Samourai){
+        if (player instanceof Samourai) {
             katana = new Katana();
             player.setWeapon(katana);
         } else if (player instanceof Soldier) {
             assaultRifle = new AssaultRifle(400f, 600f, "bullet.png", bullets);
             player.setWeapon(assaultRifle);
-        } else if (player instanceof  Joueur1) {
+        } else if (player instanceof Joueur1) {
             thomson = new Thomson(400f, 450f, "bullet.png", bullets);
             player.setWeapon(thomson);
         }
@@ -81,7 +97,10 @@ public class PlayScreen implements Screen, PauseMenuListener {
         debugRenderer = new ShapeRenderer();
         hud.setHealth(player.getHealth());
 
+        transitionManager = new TransitionManager("images/background.png");
+
         pauseMenu = new PauseMenuUi(this);
+        debugRenderer = new ShapeRenderer();
     }
 
     public void update (float deltaTime) {
@@ -98,6 +117,10 @@ public class PlayScreen implements Screen, PauseMenuListener {
         }
     }
 
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
     private void updatePaused () {
         pauseMenu.getStage().act(Gdx.graphics.getDeltaTime());
         if  (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
@@ -113,7 +136,6 @@ public class PlayScreen implements Screen, PauseMenuListener {
         }
 
         player.update(delta, map.getCamera(), map);
-
 
         // Manage bullet position, remove if not active
         for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -137,6 +159,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
             z.update(delta, player.getX(), player.getY(), map);
 
+            z.update(delta, player.getX(), player.getY());
             if (z.isAttack() && z.canAttack()) {
                 if (z.getAttackHitbox().overlaps(player.getHitbox())) {
                     player.takeDamage(z.getDamage());
@@ -181,6 +204,13 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
         game.batch.end();
 
+        if (!mapChanged && ZombieSpawner.isAllZombiesDead()) {
+            mapChanged = true;
+            changeMap();
+        }
+
+        // Pour debug des collisions
+        boolean debugHitbox = false;
         //Affichage Menu pause
         if (state == GAME_PAUSE) {
             pauseMenu.getStage().draw();
@@ -239,8 +269,32 @@ public class PlayScreen implements Screen, PauseMenuListener {
         hud.render(delta);
 
 
+        // transition fade
+        transitionManager.update(delta);
+        transitionManager.render(game.batch);
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            game.setScreen(new MainMenuScreen(game));
+            dispose();
+        }
     }
 
+    private void changeMap() {
+        currentMap = (currentMap + 1) % maps.length;
+
+        transitionManager.startTransition("Manche terminée", () -> {
+            map.dispose();
+            map = new GameMap(maps[currentMap]);
+
+            ZombieSpawner.reset();
+            for (int i = 0; i < map.enemyCount; i++) {
+                ZombieSpawner.spawnEnemy(map.enemyType);
+            }
+
+            player.setPosition(100, 100);
+        });
+
+    }
 
     @Override
     public void resize(int width, int height) {
