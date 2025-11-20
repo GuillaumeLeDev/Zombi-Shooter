@@ -56,19 +56,22 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
     private final PauseMenuUi pauseMenu;
 
+    private final TransitionManager transitionManager;
+    private boolean mapChanged = false;
+    private int currentMap = 0;
+    private final String[] maps = {
+        "maps/map_with_collision.tmx",
+        "maps/map_WereWolf.tmx",
+        "maps/map_with_collision.tmx",
+        "maps/map_WereWolf.tmx",
+    };
+    private String path;
+
 
     public PlayScreen(Main game, Player player, String path) {
         // Fader pour changement de map
-        private final TransitionManager transitionManager;
-        private boolean mapChanged = false;
-        private int currentMap = 0;
-        private final String[] maps = {
-            "maps/map_with_collision.tmx",
-            "maps/map_WereWolf.tmx",
-            "maps/map_with_collision.tmx",
-            "maps/map_WereWolf.tmx",
-        };
-            this.game = game;
+        this.game = game;
+        this.path = path;
         state = GAME_RESUME;
 
         this.batch = new SpriteBatch();
@@ -100,7 +103,6 @@ public class PlayScreen implements Screen, PauseMenuListener {
         transitionManager = new TransitionManager("images/background.png");
 
         pauseMenu = new PauseMenuUi(this);
-        debugRenderer = new ShapeRenderer();
     }
 
     public void update (float deltaTime) {
@@ -117,18 +119,15 @@ public class PlayScreen implements Screen, PauseMenuListener {
         }
     }
 
-    @Override
-    public void render(float delta) {
-        Gdx.gl.glClearColor(0, 0, 0, 1);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-    private void updatePaused () {
+    public void updatePaused(){
         pauseMenu.getStage().act(Gdx.graphics.getDeltaTime());
         if  (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             resumeGame();
         }
     }
+
     //Permet de pauser le jeu
-    private void updateRunning (float delta) {
+    private void updateRunning(float delta) {
 
         if  (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             pauseGame();
@@ -159,7 +158,6 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
             z.update(delta, player.getX(), player.getY(), map);
 
-            z.update(delta, player.getX(), player.getY());
             if (z.isAttack() && z.canAttack()) {
                 if (z.getAttackHitbox().overlaps(player.getHitbox())) {
                     player.takeDamage(z.getDamage());
@@ -209,8 +207,6 @@ public class PlayScreen implements Screen, PauseMenuListener {
             changeMap();
         }
 
-        // Pour debug des collisions
-        boolean debugHitbox = false;
         //Affichage Menu pause
         if (state == GAME_PAUSE) {
             pauseMenu.getStage().draw();
@@ -268,15 +264,10 @@ public class PlayScreen implements Screen, PauseMenuListener {
         game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
         hud.render(delta);
 
-
         // transition fade
         transitionManager.update(delta);
         transitionManager.render(game.batch);
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            game.setScreen(new MainMenuScreen(game));
-            dispose();
-        }
     }
 
     private void changeMap() {
@@ -406,7 +397,6 @@ public class PlayScreen implements Screen, PauseMenuListener {
     @Override
     public void onResumeClicked() {
         resumeGame();
-
     }
 
     @Override

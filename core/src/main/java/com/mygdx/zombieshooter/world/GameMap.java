@@ -58,7 +58,6 @@ public class GameMap {
         for (Rectangle r : collisionRects) {
             shapeRenderer.rect(r.x, r.y, r.width, r.height);
         }
-
     }
 
     // Detect objects
