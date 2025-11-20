@@ -34,15 +34,16 @@ public class MainMenuScreen implements Screen {
     private Stage stage;
     private int character = 0;
     private Player player;
+    private ImageButton bouton;
 
 
     public MainMenuScreen(Main game) {
         this.game = game;
-        this.background = new Texture("menu_bg.jpg");
+        this.background = new Texture("images/background.png");
         this.font = new BitmapFont();
         this.layout = new GlyphLayout();
 
-        this.music = Gdx.audio.newMusic(Gdx.files.internal("menu_music.mp3"));
+        this.music = Gdx.audio.newMusic(Gdx.files.internal("sound/menu_music.mp3"));
         music.setLooping(true);
         music.setVolume(0.4f);
         music.play();
@@ -58,9 +59,9 @@ public class MainMenuScreen implements Screen {
 
         Texture btnTexture = new Texture(Gdx.files.internal("image_passerCharacter.png"));
         TextureRegionDrawable drawable = new TextureRegionDrawable(new TextureRegion(btnTexture));
-        ImageButton bouton = new ImageButton(drawable);
-        bouton.setSize(120,120);
-        bouton.setPosition(Gdx.graphics.getWidth() / 1.9f, 450);
+        bouton = new ImageButton(drawable);
+        bouton.setSize(120, 120);
+        bouton.setPosition(0, 0);
 
         bouton.addListener(new ClickListener() {
             @Override
@@ -82,13 +83,20 @@ public class MainMenuScreen implements Screen {
 
         stage.act(delta);
 
+        System.out.println("Screen size : " + Gdx.graphics.getWidth() + "x" + Gdx.graphics.getHeight());
+        System.out.println("Background : " + background.getWidth() + "x" + background.getHeight());
+
         // Begin
+        game.batch.setProjectionMatrix(stage.getCamera().combined);
         game.batch.begin();
 
-        // Center content
-        float imgX = (Gdx.graphics.getWidth() - background.getWidth()) / 2f;
-        float imgY = (Gdx.graphics.getHeight() - background.getHeight()) / 2f;
-        game.batch.draw(background, imgX, imgY);
+        float screenW = Gdx.graphics.getWidth();
+        float screenH = Gdx.graphics.getHeight();
+
+        System.out.println(screenW);
+        System.out.println(screenH);
+
+        game.batch.draw(background, 0, 0, screenW, screenH);
 
         // Blink effect
         float blink = (float) Math.abs(Math.sin(System.currentTimeMillis() * 0.002));
@@ -98,7 +106,7 @@ public class MainMenuScreen implements Screen {
         layout.setText(font, pressEnter);
         float enterX = (Gdx.graphics.getWidth() - layout.width) / 2f;
         float enterY = (Gdx.graphics.getHeight()) / 2.7f;
-        font.setColor(221f / 255f, 64f / 255f, 58f / 255f, 1f);
+        font.setColor(22f / 255f, 219f / 255f, 101f / 255f, 1f);
         font.draw(game.batch, layout, enterX, enterY);
 
         //Draw Character
@@ -108,8 +116,8 @@ public class MainMenuScreen implements Screen {
 
         //Stats joueurs
         String statPlayer = "Statistiques du character : ";
-        layout.setText(font,statPlayer);
-        font.setColor(221f / 255f, 64f / 255f, 58f / 255f, 1f);
+        layout.setText(font, statPlayer);
+        font.setColor(190f / 255f, 89f / 255f, 30f / 255f, 1f);
         float staty = enterY + 200;
         float statx = xPers - 170;
         font.draw(game.batch, layout, statx, staty);
@@ -117,13 +125,13 @@ public class MainMenuScreen implements Screen {
         //life
         String lifePlayer = "Life : " + player.getHealth();
         layout.setText(font,lifePlayer);
-        font.setColor(221f / 255f, 64f / 255f, 58f / 255f, 1f);
+        font.setColor(190f / 255f, 89f / 255f, 30f / 255f, 1f);
         font.draw(game.batch, layout, statx, staty - 30);
 
         //Speed
         String speedPlayer = "Speed : " + player.getSpeed();
         layout.setText(font, speedPlayer);
-        font.setColor(221f / 255f, 64f / 255f, 58f / 255f, 1f);
+        font.setColor(190f / 255f, 89f / 255f, 30f / 255f, 1f);
         font.draw(game.batch, layout, statx, staty - 60);
 
         //Description
@@ -139,30 +147,27 @@ public class MainMenuScreen implements Screen {
             description = "Personnage distance";
             difficult = "Difficult : **";
         }
+
         layout.setText(font, description);
-        font.setColor(221f / 255f, 64f / 255f, 58f / 255f, 1f);
+        font.setColor(190f / 255f, 89f / 255f, 30f / 255f, 1f);
         font.draw(game.batch, layout, statx, staty - 90);
 
         layout.setText(font, difficult);
-        font.setColor(221f / 255f, 64f / 255f, 58f / 255f, 1f);
+        font.setColor(190f / 255f, 89f / 255f, 30f / 255f, 1f);
         font.draw(game.batch, layout, statx, staty - 120);
 
         // Quit Game
-        String pressEchap = "Appuie sur [ÉCHAP] pour fermer";
-        layout.setText(font, pressEchap);
-        float quitX = (Gdx.graphics.getWidth() - layout.width) / 2f;
-        float quitY = enterY - 50;
         font.setColor(22f / 255f, 219f / 255f, 101f / 255f, blink);
-        font.draw(game.batch, layout, quitX, quitY);
 
         game.batch.end();
 
+        bouton.setPosition(xPers + 150 , enterY + 70);
+
         stage.draw();
 
-        // Keyboard control
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            game.setScreen(new PlayScreen(game, player));
-
+        // Keyboard controls
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                game.setScreen(new PlayScreen(game, player, "maps/map_with_collision.tmx"));
             if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
                 System.out.println("Fermeture du jeu.");
                 Gdx.app.exit();
@@ -170,7 +175,10 @@ public class MainMenuScreen implements Screen {
         }
     }
     @Override public void show() {}
-    @Override public void resize(int width, int height) {}
+    @Override
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
+    }
     @Override public void pause() {}
     @Override public void resume() {}
     @Override public void hide() {}

@@ -17,7 +17,6 @@ public abstract class Weapon {
         this.meleeDamage = meleeDamage;
         this.meleeCooldown = meleeCooldown;
         this.meleeRange = meleeRange;
-
     }
 
     public void update(float delta){
