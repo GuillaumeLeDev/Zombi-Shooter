@@ -62,8 +62,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
     private final String[] maps = {
         "maps/map_with_collision.tmx",
         "maps/map_WereWolf.tmx",
-        "maps/map_with_collision.tmx",
-        "maps/map_WereWolf.tmx",
+        "maps/map_Indoor.tmx",
     };
     private String path;
 
@@ -72,17 +71,15 @@ public class PlayScreen implements Screen, PauseMenuListener {
         // Fader pour changement de map
         this.game = game;
         this.path = path;
-        state = GAME_RESUME;
-
+        this.player = player;
         this.batch = new SpriteBatch();
-
+        state = GAME_RESUME;
         map = new GameMap(path);
         hud = new HUD(game.batch);
+
         ZombieSpawner = new ZombieSpawner();
-        this.player = player;
-        for (int i = 0; i < map.enemyCount; i++) {
-            ZombieSpawner.spawnEnemy(map.enemyType);
-        }
+
+        ZombieSpawner.startWave(map.enemyType, map.enemyCount);
 
         bullets = new ArrayList<>();
 
@@ -278,11 +275,16 @@ public class PlayScreen implements Screen, PauseMenuListener {
             map = new GameMap(maps[currentMap]);
 
             ZombieSpawner.reset();
-            for (int i = 0; i < map.enemyCount; i++) {
-                ZombieSpawner.spawnEnemy(map.enemyType);
-            }
+            ZombieSpawner.startWave(map.enemyType, map.enemyCount);
 
             player.setPosition(100, 100);
+
+            if (currentMap + 1 == maps.length) {
+                mapChanged = true;
+            } else {
+                mapChanged = false;
+            }
+
         });
 
     }

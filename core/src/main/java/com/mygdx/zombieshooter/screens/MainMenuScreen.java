@@ -49,7 +49,6 @@ public class MainMenuScreen implements Screen {
         music.play();
 
         stage = new Stage(new ScreenViewport());
-        Gdx.input.setInputProcessor(stage);
 
         samourai = new Texture("Samurai/pres.png");
         soldier = new Texture("Soldier_1/pres.png");
@@ -83,18 +82,12 @@ public class MainMenuScreen implements Screen {
 
         stage.act(delta);
 
-        System.out.println("Screen size : " + Gdx.graphics.getWidth() + "x" + Gdx.graphics.getHeight());
-        System.out.println("Background : " + background.getWidth() + "x" + background.getHeight());
-
         // Begin
         game.batch.setProjectionMatrix(stage.getCamera().combined);
         game.batch.begin();
 
         float screenW = Gdx.graphics.getWidth();
         float screenH = Gdx.graphics.getHeight();
-
-        System.out.println(screenW);
-        System.out.println(screenH);
 
         game.batch.draw(background, 0, 0, screenW, screenH);
 
@@ -168,12 +161,9 @@ public class MainMenuScreen implements Screen {
         // Keyboard controls
             if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
                 game.setScreen(new PlayScreen(game, player, "maps/map_with_collision.tmx"));
-            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-                System.out.println("Fermeture du jeu.");
-                Gdx.app.exit();
-            }
         }
     }
+
     @Override public void show() {}
     @Override
     public void resize(int width, int height) {
@@ -207,9 +197,5 @@ public class MainMenuScreen implements Screen {
                 player = new Soldier();
                 break;
         }
-    }
-
-    public Player getPLayer(){
-        return player;
     }
 }
