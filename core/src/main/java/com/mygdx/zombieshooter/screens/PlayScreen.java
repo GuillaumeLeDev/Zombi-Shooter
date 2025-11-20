@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Rectangle;
 import com.mygdx.zombieshooter.entities.*;
 import com.mygdx.zombieshooter.entities.player.Joueur1;
@@ -30,8 +31,11 @@ import java.util.List;
 
 import com.mygdx.zombieshooter.logic.PauseMenuUi;
 import com.mygdx.zombieshooter.logic.PauseMenuUi.PauseMenuListener;
+import com.mygdx.zombieshooter.ui.GameOverUi;
+import com.mygdx.zombieshooter.ui.GameOverUi.GameOverListener;
 
-public class PlayScreen implements Screen, PauseMenuListener {
+public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
+    private boolean isDisposed = false;
     private final Main game;
     protected final SpriteBatch batch;
     private final HUD hud;
@@ -51,12 +55,16 @@ public class PlayScreen implements Screen, PauseMenuListener {
     int state;
     static final int GAME_RESUME = 1;
     static final int GAME_PAUSE = 2;
+    static final int GAME_OVER = 3;
 
     private final PauseMenuUi pauseMenu;
+    private final GameOverUi gameOverMenu;
+    private BitmapFont font;
 
 
     public PlayScreen(Main game, Player player) {
         this.game = game;
+
         state = GAME_RESUME;
 
         this.batch = new SpriteBatch();
@@ -82,8 +90,9 @@ public class PlayScreen implements Screen, PauseMenuListener {
         hud.setHealth(player.getHealth());
 
         pauseMenu = new PauseMenuUi(this);
+        gameOverMenu =new GameOverUi(this);
 
-
+        font = new BitmapFont();
     }
 
     public void update (float deltaTime) {
@@ -111,6 +120,17 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
         if  (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             pauseGame();
+            return;
+        }
+    // Recherche si le joueur est en vie
+
+        if (player.getHealth() <= 0 || !player.isAlive()) {
+            //change la variable state
+            state = GAME_OVER;
+            //Passe le jeu sur souris
+            Gdx.input.setInputProcessor(gameOverMenu.getStage());
+            //Basculer le curseur en "normale"
+            Gdx.graphics.setSystemCursor(SystemCursor.Arrow);
             return;
         }
 
@@ -186,6 +206,33 @@ public class PlayScreen implements Screen, PauseMenuListener {
         if (state == GAME_PAUSE) {
             pauseMenu.getStage().draw();
         }
+        //Affichage Menu Game Over
+
+        if (state == GAME_OVER) {
+
+            //Récupère les propriétés de la Came HUD
+            game.batch.setProjectionMatrix(hud.getStage().getCamera().combined);
+
+            game.batch.begin();
+            //grossit x2 la taille de l'écriture
+            font.getData().setScale(2);
+            font.setColor(Color.RED);
+
+
+            float hudWidth = hud.getStage().getWidth();
+            float hudHeight = hud.getStage().getHeight();
+
+
+            font.draw(game.batch, "YOU ARE DEAD", hudWidth / 2f - 100, hudHeight / 2f + 100);
+
+            game.batch.end();
+
+
+            if (gameOverMenu != null && gameOverMenu.getStage() != null) {
+                gameOverMenu.getStage().draw();
+                gameOverMenu.getStage().act();
+            }
+        }
 
         // Pour debug
         if (debugHitbox) {
@@ -200,7 +247,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
             debugRenderer.setColor(Color.RED);
             for (Enemy z : ZombieSpawner.getZombies()) {
                 if (!z.isAlive()) continue;
-                com.badlogic.gdx.math.Rectangle r = z.getHitbox();
+                Rectangle r = z.getHitbox();
                 debugRenderer.rect(r.x, r.y, r.width, r.height);
             }
 
@@ -262,6 +309,10 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
     @Override
     public void dispose() {
+        if (isDisposed) return;
+
+
+        isDisposed = true;
         map.dispose();
         batch.dispose();
         hud.dispose();
@@ -278,6 +329,10 @@ public class PlayScreen implements Screen, PauseMenuListener {
         if(pauseMenu !=null){
             pauseMenu.dispose();
         }
+
+        if (gameOverMenu != null) gameOverMenu.dispose();
+        if (font != null) font.dispose();
+
     }
 
     public GameMap getMap(){
@@ -356,10 +411,18 @@ public class PlayScreen implements Screen, PauseMenuListener {
 
     }
 
+
+
     @Override
     public void onQuitClicked() {
-        game.setScreen(new MainMenuScreen(game));
-        dispose();
+
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                game.setScreen(new MainMenuScreen(game));
+                dispose();
+            }
+        });
     }
 
     private void pauseGame(){

@@ -20,6 +20,7 @@ import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.player.Joueur1;
 import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
+import com.mygdx.zombieshooter.ui.GameOverUi;
 
 public class MainMenuScreen implements Screen {
     private final Main game;
@@ -161,13 +162,14 @@ public class MainMenuScreen implements Screen {
 
         // Keyboard control
         if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            game.setScreen(new PlayScreen(game, player));
+
+            game.setScreen(new PlayScreen(game, player));}
 
             if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
                 System.out.println("Fermeture du jeu.");
                 Gdx.app.exit();
             }
-        }
+
     }
     @Override public void show() {}
     @Override public void resize(int width, int height) {}
