@@ -49,11 +49,13 @@ public class ZombieSpawner {
             case "homeless":
                 enemies.add(new SDF(pos.x, pos.y));
                 spawnInterval = 0.75f;
+                maxZombies = 30;
                 break;
 
             case "werewolf":
                 enemies.add(new WereWolf(pos.x, pos.y));
-                spawnInterval = 0.5f;
+                spawnInterval = 0.75f;
+                maxZombies = 20;
                 break;
         }
     }
