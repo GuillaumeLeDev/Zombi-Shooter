@@ -20,6 +20,7 @@ import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.player.Joueur1;
 import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
+import com.mygdx.zombieshooter.ui.GameOverUi;
 
 public class MainMenuScreen implements Screen {
     private final Main game;
@@ -153,8 +154,6 @@ public class MainMenuScreen implements Screen {
         font.setColor(22f / 255f, 219f / 255f, 101f / 255f, blink);
 
         game.batch.end();
-
-        bouton.setPosition(xPers + 150 , enterY + 70);
 
         stage.draw();
 
