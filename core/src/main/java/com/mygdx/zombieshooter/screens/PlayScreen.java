@@ -82,8 +82,6 @@ public class PlayScreen implements Screen, PauseMenuListener {
         hud.setHealth(player.getHealth());
 
         pauseMenu = new PauseMenuUi(this);
-
-
     }
 
     public void update (float deltaTime) {
@@ -115,6 +113,7 @@ public class PlayScreen implements Screen, PauseMenuListener {
         }
 
         player.update(delta, map.getCamera(), map);
+
 
         // Manage bullet position, remove if not active
         for (int i = bullets.size() - 1; i >= 0; i--) {
@@ -373,6 +372,5 @@ public class PlayScreen implements Screen, PauseMenuListener {
         Gdx.input.setInputProcessor(null);
         Gdx.graphics.setCursor(crosshair);
     }
-
 
 }

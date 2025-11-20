@@ -28,7 +28,7 @@ public class GameMap {
     final List<Rectangle> collisionRects = new ArrayList<>();
 
     public GameMap() {
-        map = new TmxMapLoader().load("maps/map_with_collision.tmx");
+        map = new TmxMapLoader().load("maps/map_labyrinth.tmx");
 
         float unitScale = 1f;
         renderer = new OrthogonalTiledMapRenderer(map, unitScale);

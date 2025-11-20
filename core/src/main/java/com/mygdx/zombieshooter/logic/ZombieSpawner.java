@@ -59,16 +59,18 @@ public class ZombieSpawner {
     private Vector2 getRandomSpawnPoint(){
         int index = random.nextInt(spawnPoints.size());
         return spawnPoints.get(index);
-
     }
 
     // Spawn Zombie
     public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
         enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
+
     }
 
     public void update(float delta) {
+
+
         if (delta <= 0) return;
 
         spawnTimer += delta;
