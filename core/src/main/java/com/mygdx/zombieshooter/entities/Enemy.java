@@ -7,8 +7,10 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.interfaces.Character;
 import com.badlogic.gdx.math.Rectangle;
+import com.mygdx.zombieshooter.world.GameMap;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public abstract class Enemy implements Character {
     private float x, y;
@@ -20,13 +22,10 @@ public abstract class Enemy implements Character {
     protected TextureRegion currentFrame;
     private String direction = "right";
     private float stateTime = 0f;
-
     private boolean alive = true;
-    private String path;
-    private int nbSprite;
 
-    private int damage;
-    private int score;
+    private final int damage;
+    private final int score;
 
     protected State state = State.IDLE;
     private boolean move = false;
@@ -35,9 +34,9 @@ public abstract class Enemy implements Character {
     private boolean onAttack = false;
     private float attackCooldown = 1f;
     private float attackTimer = 0f;
-    private int range;
-    private int tildWith;
-    private int tildHeight;
+    private final int range;
+    private final int tildWith;
+    private final int tildHeight;
 
     public Enemy(float x, float y, String path, int nbSprite, int health, float speed, float attackCooldown, int damage, int score, int range, int tildWith, int tildHeight) {
         this.x = x;
@@ -45,8 +44,6 @@ public abstract class Enemy implements Character {
         this.health = health;
         this.speed = speed;
         this.attackCooldown = attackCooldown;
-        this.nbSprite = nbSprite;
-        this.path = path;
         this.damage = damage;
         this.score = score;
         this.range = range;
@@ -57,7 +54,7 @@ public abstract class Enemy implements Character {
         loadSheet(path, nbSprite);
     }
 
-    public void update(float delta, float playerX, float playerY) {
+    public void update(float delta, float playerX, float playerY, GameMap map) {
         if (!alive) return;
 
         stateTime += delta;
@@ -67,6 +64,7 @@ public abstract class Enemy implements Character {
             attackTimer += delta;
             move = false;
             onAttack = false;
+            enemyHurt = false;
 
             // Déplacement
             float dx = playerX - getX();
@@ -90,10 +88,8 @@ public abstract class Enemy implements Character {
                 newState = State.HURT;
             } else if (onAttack) {
                 newState = State.MELEE;
-            } else if (move) {
-                newState = State.RUN;
             } else {
-                newState = State.IDLE;
+                newState = State.RUN;
             }
 
             if (newState != state) {
@@ -102,11 +98,7 @@ public abstract class Enemy implements Character {
 
             boolean left;
 
-            if (direction == "left") {
-                left = true;
-            } else {
-                left = false;
-            }
+            left = Objects.equals(direction, "left");
 
             if (state == State.MELEE) {
                 if (left) {
@@ -240,7 +232,7 @@ public abstract class Enemy implements Character {
     public Rectangle getAttackHitbox(){
         Rectangle body = getHitbox();
 
-        if (direction == "right"){
+        if (Objects.equals(direction, "right")){
             return new Rectangle(body.x + body.width, body.y, range, body.height);
         } else {
             return new Rectangle(body.x - range, body.y, range, body.height);
