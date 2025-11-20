@@ -6,7 +6,7 @@
  <tileset firstgid="577" source="fichier tsx/TX Plant with Shadow.tsx"/>
   <properties>
      <property name="enemyType" value="homeless"/>
-     <property name="enemyCount" type="int" value="300"/>
+     <property name="enemyCount" type="int" value="10"/>
    </properties>
  <layer id="4" name="sol" width="30" height="20">
   <data encoding="csv">

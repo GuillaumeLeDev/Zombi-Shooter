@@ -17,22 +17,43 @@ public class ZombieSpawner {
     private final List<Enemy> enemies = new ArrayList<>();
 
     private float spawnTimer = 0f;
-    private final int maxZombies = 1;
+    private int maxZombies = 10;
+
+    private String currentType;
+    private int nbSpawn = 0;
+    private int spawnedCount = 0;
+    private float spawnInterval = 1f;
 
     public ZombieSpawner() {
         initSpawnPoints();
     }
 
-    public void spawnEnemy(String type) {
+    public void startWave(String type, int count){
+        this.currentType = type;
+        this.nbSpawn = count;
+        this.spawnedCount = 0;
+        this.spawnTimer = 0f;
+    }
+
+    public void spawnEnemy() {
+
+        if (currentType==null)return;
+
         Vector2 pos = getRandomSpawnPoint();
 
-        switch (type) {
+        switch (currentType) {
             case "zombie":
                 enemies.add(new ZombieWild(pos.x, pos.y));
                 break;
 
             case "homeless":
                 enemies.add(new SDF(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                break;
+
+            case "werewolf":
+                enemies.add(new WereWolf(pos.x, pos.y));
+                spawnInterval = 0.5f;
                 break;
         }
     }
@@ -45,6 +66,8 @@ public class ZombieSpawner {
     public void reset() {
         enemies.clear();
         spawnTimer = 0;
+        spawnedCount = 0;
+        nbSpawn = 0;
     }
 
     //Premier spawn
@@ -73,12 +96,16 @@ public class ZombieSpawner {
     // Spawn Zombie
     public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
-        enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
 
     }
 
     // Vérifier que tous les zombies sont morts
     public boolean isAllZombiesDead() {
+
+        if (spawnedCount < nbSpawn) return false;
+
+        if (enemies.isEmpty()) return false;
+
         for (Enemy z : enemies) {
             if (z.isAlive()) return false;
         }
@@ -87,17 +114,26 @@ public class ZombieSpawner {
 
     public void update(float delta) {
 
-
         if (delta <= 0) return;
+
+        if (spawnedCount >= nbSpawn) return;
 
         spawnTimer += delta;
 
-        float spawnInterval = 2f;
         if (spawnTimer >= spawnInterval) {
 
             spawnTimer = 0f;
+
+            int alive = 0;
+
+            for (Enemy e : enemies) {
+                if (e.isAlive()) alive++;
+            }
+
+            if (alive < maxZombies) {
+                spawnEnemy();
+                spawnedCount++;
+            }
         }
     }
 }
-
-
