@@ -2,7 +2,9 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
+import com.mygdx.zombieshooter.entities.enemy.Car;
 import com.mygdx.zombieshooter.entities.enemy.SDF;
+import com.mygdx.zombieshooter.entities.enemy.WereWolf;
 import com.mygdx.zombieshooter.entities.enemy.ZombieWild;
 
 import java.util.ArrayList;
@@ -10,36 +12,70 @@ import java.util.List;
 import java.util.Random;
 
 public class ZombieSpawner {
-
     private final List<Vector2> spawnPoints = new ArrayList<>();
-    private Random random = new Random();
+    private final Random random = new Random();
     private final List<Enemy> enemies = new ArrayList<>();
 
     private float spawnTimer = 0f;
-    private float spawnInterval = 2f; // un zombie toutes les 2 secondes
-    private int maxZombies = 50;
+    private int maxZombies = 10;
+
+    private String currentType;
+    private int nbSpawn = 0;
+    private int spawnedCount = 0;
+    private float spawnInterval = 1f;
 
     public ZombieSpawner() {
         initSpawnPoints();
-        //initSpawnRandom(); Permet de créer des zombies dès le départ du jeu
     }
+
+    public void startWave(String type, int count){
+        this.currentType = type;
+        this.nbSpawn = count;
+        this.spawnedCount = 0;
+        this.spawnTimer = 0f;
+    }
+
+    public void spawnEnemy() {
+
+        if (currentType==null)return;
+
+        Vector2 pos = getRandomSpawnPoint();
+
+        switch (currentType) {
+            case "zombie":
+                enemies.add(new ZombieWild(pos.x, pos.y));
+                break;
+
+            case "homeless":
+                enemies.add(new SDF(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                maxZombies = 30;
+                break;
+
+            case "werewolf":
+                enemies.add(new WereWolf(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                maxZombies = 20;
+                break;
+        }
+    }
+
 
     public List<Enemy> getZombies() {
         return enemies;
     }
 
-    public void setSpawnInterval(float interval) {
-        this.spawnInterval = interval;
-    }
-
-    public void setMaxZombies(int maxZombies) {
-        this.maxZombies = maxZombies;
+    public void reset() {
+        enemies.clear();
+        spawnTimer = 0;
+        spawnedCount = 0;
+        nbSpawn = 0;
     }
 
     //Premier spawn
     private void initSpawnRandom() {
         for (int i = 0; i < 20; i++) {
-            if (enemies.size() < maxZombies){
+            if (enemies.isEmpty()){
                 spawnZombie();
             }
         }
@@ -57,20 +93,32 @@ public class ZombieSpawner {
     private Vector2 getRandomSpawnPoint(){
         int index = random.nextInt(spawnPoints.size());
         return spawnPoints.get(index);
-
     }
 
     // Spawn Zombie
-
     public void spawnZombie(){
         Vector2 spawnPos = getRandomSpawnPoint();
-        enemies.add(new SDF(spawnPos.x, spawnPos.y));
-        enemies.add(new ZombieWild(spawnPos.x, spawnPos.y));
 
     }
 
+    // Vérifier que tous les zombies sont morts
+    public boolean isAllZombiesDead() {
+
+        if (spawnedCount < nbSpawn) return false;
+
+        if (enemies.isEmpty()) return false;
+
+        for (Enemy z : enemies) {
+            if (z.isAlive()) return false;
+        }
+        return true;
+    }
+
     public void update(float delta) {
+
         if (delta <= 0) return;
+
+        if (spawnedCount >= nbSpawn) return;
 
         spawnTimer += delta;
 
@@ -78,11 +126,16 @@ public class ZombieSpawner {
 
             spawnTimer = 0f;
 
-            if (enemies.size() < maxZombies){
-                spawnZombie();
+            int alive = 0;
+
+            for (Enemy e : enemies) {
+                if (e.isAlive()) alive++;
+            }
+
+            if (alive < maxZombies) {
+                spawnEnemy();
+                spawnedCount++;
             }
         }
     }
 }
-
-

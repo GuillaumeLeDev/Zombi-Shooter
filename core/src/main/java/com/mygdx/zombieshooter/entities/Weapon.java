@@ -17,7 +17,6 @@ public abstract class Weapon {
         this.meleeDamage = meleeDamage;
         this.meleeCooldown = meleeCooldown;
         this.meleeRange = meleeRange;
-
     }
 
     public void update(float delta){
@@ -33,7 +32,10 @@ public abstract class Weapon {
     public void resetBulletCooldown(){
         timer = bulletCooldown;
     }
-    public void resetMeleeCooldown(){ timer = meleeCooldown; }
+
+    public void resetMeleeCooldown(){
+        timer = meleeCooldown;
+    }
 
     public abstract void attack(Attacker attacker, float originX, float originY, float targetX, float targetY, AttackType type);
 

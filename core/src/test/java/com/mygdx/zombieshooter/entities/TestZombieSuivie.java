@@ -15,7 +15,7 @@ public class TestZombieSuivie {
         float initialX = enemy.getX();
 
 
-        enemy.update(1f, 100, 0);
+        enemy.update(1f, 100, 0,null);
 
 
         assertTrue(enemy.getX() > initialX,
