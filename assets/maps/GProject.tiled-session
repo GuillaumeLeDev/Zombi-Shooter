@@ -1,0 +1,60 @@
+{
+    "activeFile": "map_village.tmx",
+    "expandedProjectPaths": [
+        ".",
+        "fichier tsx",
+        "tileset"
+    ],
+    "fileStates": {
+        "assets_basic.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "fichier tsx/TX Props with Shadow.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "fichier tsx/assets_spritesheet_v2_free.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "fichier tsx/fence.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "fichier tsx/terrain_tiles_v2.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1.5636
+        },
+        "fichier tsx/tilesheet_basic.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "map_village.tmx": {
+            "scale": 0.6202,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 586.1012576588198,
+                "y": 664.3018381167366
+            }
+        }
+    },
+    "openFiles": [
+        "map_village.tmx",
+        "fichier tsx/assets_spritesheet_v2_free.tsx",
+        "fichier tsx/terrain_tiles_v2.tsx",
+        "fichier tsx/tilesheet_basic.tsx",
+        "fichier tsx/fence.tsx",
+        "fichier tsx/TX Props with Shadow.tsx",
+        "assets_basic.tsx"
+    ],
+    "recentFiles": [
+        "assets_basic.tsx",
+        "fichier tsx/TX Props with Shadow.tsx",
+        "fichier tsx/fence.tsx",
+        "fichier tsx/tilesheet_basic.tsx",
+        "fichier tsx/terrain_tiles_v2.tsx",
+        "fichier tsx/assets_spritesheet_v2_free.tsx",
+        "map_village.tmx"
+    ]
+}
