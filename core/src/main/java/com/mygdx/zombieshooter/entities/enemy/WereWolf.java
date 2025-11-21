@@ -6,7 +6,7 @@ import com.mygdx.zombieshooter.ui.AudioManger;
 
 public class WereWolf extends Enemy {
     public WereWolf(float x, float y) {
-        super(x, y, "WereWolf_1/Idle.png", 8, 200, 100f, 0.2f, 30, 100, 15, 128, 128);
+        super(x, y, "WereWolf_1/Idle.png", 8, 20, 100f, 0.2f, 30, 100, 15, 128, 128);
     }
 
     @Override

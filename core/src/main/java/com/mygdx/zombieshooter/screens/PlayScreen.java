@@ -71,6 +71,10 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         "maps/map_with_collision.tmx",
         "maps/map_WereWolf.tmx",
         "maps/map_Indoor.tmx",
+        "maps/map_Ilot.tmx",
+        "maps/map_gothique.tmx"
+
+
     };
     private String path;
 
