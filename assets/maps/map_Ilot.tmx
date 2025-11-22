@@ -5,7 +5,7 @@
  <tileset firstgid="177" source="fichier tsx/fence.tsx"/>
    <properties>
        <property name="enemyType" value="zombie"/>
-       <property name="enemyCount" type="int" value="30"/>
+       <property name="enemyCount" type="int" value="1"/>
      </properties>
  <layer id="1" name="Terrain" width="60" height="40">
   <data encoding="csv">

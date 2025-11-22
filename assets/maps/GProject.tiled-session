@@ -3,17 +3,149 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "",
+    "activeFile": "map_village.tmx",
     "expandedProjectPaths": [
+        "fichier tsx",
+        "."
     ],
     "fileStates": {
+        "": {
+            "scaleInDock": 1
+        },
+        "32x32 first tileset.tsx": {
+            "scaleInDock": 1
+        },
+        "Plage2.tsx": {
+            "dynamicWrapping": true,
+            "scaleInDock": 0.5252
+        },
+        "assets_basic.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/32x32 first tileset.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "fichier tsx/Plage2.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "fichier tsx/TX Props with Shadow.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/assets_basic.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/assets_spritesheet_v2_free.tsx": {
+            "scaleInDock": 3.6577
+        },
+        "fichier tsx/fence.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1
+        },
+        "fichier tsx/terrain_tiles_v2.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1
+        },
+        "fichier tsx/tilesheet_basic.tsx": {
+            "scaleInDock": 1
+        },
+        "fichiers tsx/32x32 first tileset.tsx": {
+            "scaleInDock": 1
+        },
+        "fichiers tsx/tilesheet_basic.tsx": {
+            "scaleInDock": 1
+        },
+        "map3.tmx": {
+            "scale": 0.75,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 508.66666666666663,
+                "y": 286.66666666666663
+            }
+        },
+        "map3.tmx#assets_basic": {
+            "scaleInDock": 1
+        },
+        "map_Ilot.tmx": {
+            "scale": 0.4270052083333333,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 961.3465877904496,
+                "y": 641.6783557967924
+            }
+        },
+        "map_WereWolf.tmx": {
+            "scale": 0.8540104166666665,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 480.6732938952248,
+                "y": 320.8391778983962
+            }
+        },
+        "map_gothique.tmx": {
+            "scale": 0.8540104166666665,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 480.6732938952248,
+                "y": 320.8391778983961
+            }
+        },
+        "map_japon.tmx": {
+            "expandedObjectLayers": [
+                5
+            ],
+            "scale": 0.75,
+            "selectedLayer": 4,
+            "viewCenter": {
+                "x": 451.3333333333333,
+                "y": 355.99999999999994
+            }
+        },
+        "map_village.tmx": {
+            "expandedObjectLayers": [
+                3
+            ],
+            "scale": 0.75,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 320,
+                "y": 166.66666666666663
+            }
+        },
+        "tilesets/32x32 first tileset.tsx": {
+            "scaleInDock": 1
+        },
+        "tilesets/TX Props with Shadow.tsx": {
+            "scaleInDock": 1
+        },
+        "tilesets/assets_basic.tsx": {
+            "scaleInDock": 1
+        },
+        "tilesets/assets_spritesheet_v2_free.tsx": {
+            "scaleInDock": 1
+        },
+        "tilesets/tilesheet_basic.tsx": {
+            "scaleInDock": 1
+        }
     },
+    "last.externalTilesetPath": "/home/guillaume/Documents/Code_A_Push/T-JAV-501-LYO_7/assets/maps/fichier tsx",
     "last.imagePath": "/home/guillaume/Documents/Code_A_Push/T-JAV-501-LYO_7/assets/maps/fichier tsx",
     "map.lastUsedFormat": "tmx",
     "openFiles": [
+        "map_village.tmx",
+        "map3.tmx"
     ],
     "project": "GProject.tiled-project",
     "recentFiles": [
+        "map3.tmx",
+        "map_village.tmx",
+        "fichier tsx/32x32 first tileset.tsx",
+        "fichier tsx/Plage2.tsx"
     ],
     "tileset.lastUsedFormat": "tsx"
 }
