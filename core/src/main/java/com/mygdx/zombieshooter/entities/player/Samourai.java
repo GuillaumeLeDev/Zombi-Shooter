@@ -7,12 +7,13 @@ import com.badlogic.gdx.math.Vector3;
 import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.enums.AttackType;
 import com.mygdx.zombieshooter.entities.enums.State;
+import com.mygdx.zombieshooter.ui.AudioManger;
 import com.mygdx.zombieshooter.world.GameMap;
 
 public class Samourai extends Player {
 
     public Samourai() {
-        super(100, 100, "Samurai/Idle.png", 6, 100, 80, 128, 128);
+        super(100, 100, "Samurai/Idle.png", 6, 10000, 80, 128, 128);
 
     }
 
@@ -22,6 +23,7 @@ public class Samourai extends Player {
         switch (majState) {
             case IDLE:
                 loadSheet("Samurai/Idle.png", 6);
+                AudioManger.playPlayerBreath();
                 break;
 
             case RUN:
@@ -34,6 +36,7 @@ public class Samourai extends Player {
 
             case HURT:
                 loadSheet("Samurai/Hurt.png", 3);
+                AudioManger.playPlayerHurt();
                 break;
 
             case DEAD:

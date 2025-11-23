@@ -31,16 +31,19 @@ public class Katana extends Weapon {
         switch (type) {
             case MELEE:
                 attackType = AttackType.MELEE;
+                AudioManger.playKatanaFaible();
                 resetMeleeCooldown();
                 break;
 
             case MELEE2:
                 attackType = AttackType.MELEE2;
+                AudioManger.playKatanaMoyen();
                 resetMeleeCooldown();
                 break;
 
             case MELEE3:
                 attackType = AttackType.MELEE3;
+                AudioManger.playKatanaFort();
                 resetMeleeCooldown();
                 break;
 

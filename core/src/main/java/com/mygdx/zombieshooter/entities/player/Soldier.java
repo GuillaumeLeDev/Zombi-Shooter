@@ -4,6 +4,7 @@ import com.mygdx.zombieshooter.entities.Bullet;
 import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.enums.State;
 import com.mygdx.zombieshooter.entities.weapon.AssaultRifle;
+import com.mygdx.zombieshooter.ui.AudioManger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +27,7 @@ public class Soldier extends Player {
         switch (majState) {
             case IDLE:
                 loadSheet("Soldier_1/Idle.png", 7);
+                AudioManger.playPlayerBreath();
                 break;
 
             case RUN:
@@ -38,6 +40,7 @@ public class Soldier extends Player {
 
             case HURT:
                 loadSheet("Soldier_1/Hurt.png", 3);
+                AudioManger.playPlayerHurt();
                 break;
 
             case DEAD:
