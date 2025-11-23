@@ -10,7 +10,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class TransitionManager {
     private final Texture image;
     private final BitmapFont font;
-    private Texture blackPixel;
     private final OrthographicCamera camera;
 
     private float alpha = 0f;
@@ -40,7 +39,7 @@ public class TransitionManager {
         if (!active) return;
 
         if (!fadeOut) {
-            alpha += delta * 1.5f;
+            alpha += delta * 5.5f;
             if (alpha >= 1f) {
                 alpha = 1f;
                 fadeOut = true;

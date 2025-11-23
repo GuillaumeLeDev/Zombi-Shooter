@@ -41,6 +41,7 @@ public class MainMenuScreen implements Screen {
         this.game = game;
         this.background = new Texture("images/background.png");
         this.font = new BitmapFont();
+        font.getData().setScale(1.5f);
         this.layout = new GlyphLayout();
 
         this.music = Gdx.audio.newMusic(Gdx.files.internal("sound/menu_music.mp3"));
@@ -110,12 +111,12 @@ public class MainMenuScreen implements Screen {
         font.draw(game.batch, layout, enterX, enterY);
 
         //Draw Character
-        float xPers = Gdx.graphics.getWidth()/2 - 75;
+        float xPers = (float) Gdx.graphics.getWidth() /2 - 75;
 
         game.batch.draw(sheet, xPers, enterY + 100);
 
         //Stats joueurs
-        String statPlayer = "Statistiques du character : ";
+        String statPlayer = "Statistiques du personnage : ";
         layout.setText(font, statPlayer);
         font.setColor(190f / 255f, 89f / 255f, 30f / 255f, 1f);
         float staty = enterY + 200;

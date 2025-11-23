@@ -2,10 +2,7 @@ package com.mygdx.zombieshooter.logic;
 
 import com.badlogic.gdx.math.Vector2;
 import com.mygdx.zombieshooter.entities.Enemy;
-import com.mygdx.zombieshooter.entities.enemy.Car;
-import com.mygdx.zombieshooter.entities.enemy.SDF;
-import com.mygdx.zombieshooter.entities.enemy.WereWolf;
-import com.mygdx.zombieshooter.entities.enemy.ZombieWild;
+import com.mygdx.zombieshooter.entities.enemy.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,8 +54,28 @@ public class ZombieSpawner {
                 spawnInterval = 0.75f;
                 maxZombies = 20;
                 break;
+            case "car":
+                enemies.add(new Car(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                maxZombies = 20;
+                break;
+            case "yokai":
+                enemies.add(new Yokai(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                maxZombies = 20;
+                break;
+            case "minotaur":
+                enemies.add(new Minotaur(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                maxZombies = 20;
+                break;
+            case "skeleton":
+                enemies.add(new Skeleton(pos.x, pos.y));
+                spawnInterval = 0.75f;
+                maxZombies = 20;
+                break;
+            }
         }
-    }
 
 
     public List<Enemy> getZombies() {
