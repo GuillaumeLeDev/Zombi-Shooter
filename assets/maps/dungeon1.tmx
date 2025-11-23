@@ -4,7 +4,7 @@
     <image source="tileset/Dungeon_Tileset.png" width="512" height="512"/>
   </tileset>
    <properties>
-      <property name="enemyType" value="zombie"/>
+      <property name="enemyType" value="skeleton"/>
       <property name="enemyCount" type="int" value="30"/>
     </properties>
  <layer id="2" name="Terrain" width="30" height="20">

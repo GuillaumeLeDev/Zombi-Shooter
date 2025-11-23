@@ -68,9 +68,12 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
     private boolean mapChanged = false;
     private int currentMap = 0;
     private final String[] maps = {
-        "maps/map_with_collision.tmx",
+        "maps/dungeon1.tmx",
+        "maps/dungeon2.tmx",
+        "maps/dungeon3.tmx",
         "maps/map_WereWolf.tmx",
         "maps/map_Indoor.tmx",
+        "maps/map2.tmx",
     };
     private String path;
 
@@ -86,7 +89,6 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         hud = new HUD(game.batch);
 
         ZombieSpawner = new ZombieSpawner();
-
         ZombieSpawner.startWave(map.enemyType, map.enemyCount);
 
         bullets = new ArrayList<>();
