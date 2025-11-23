@@ -48,7 +48,7 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
     private  AssaultRifle assaultRifle;
     private int score;
     private final ShapeRenderer debugRenderer;
-    private boolean debugHitbox = true;
+    private boolean debugHitbox = false;
     private Player player;
     private Cursor crosshair;
     private Thomson thomson;
