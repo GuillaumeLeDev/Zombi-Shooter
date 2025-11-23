@@ -73,7 +73,13 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         "maps/dungeon3.tmx",
         "maps/map_WereWolf.tmx",
         "maps/map_Indoor.tmx",
-        "maps/map2.tmx",
+        //"maps/map_Ilot.tmx", annulé car mauvaises taille de map
+        "maps/map_gothique.tmx",
+        "maps/map_village.tmx",
+        "maps/map_japon.tmx"
+
+
+
     };
     private String path;
 
@@ -89,6 +95,7 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         hud = new HUD(game.batch);
 
         ZombieSpawner = new ZombieSpawner();
+
         ZombieSpawner.startWave(map.enemyType, map.enemyCount);
 
         bullets = new ArrayList<>();
@@ -330,11 +337,7 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
 
             player.setPosition(100, 100);
 
-            if (currentMap + 1 == maps.length) {
-                mapChanged = true;
-            } else {
-                mapChanged = false;
-            }
+            mapChanged = currentMap + 1 == maps.length;
 
         });
 

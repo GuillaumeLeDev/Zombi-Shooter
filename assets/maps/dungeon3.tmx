@@ -5,7 +5,7 @@
    </tileset>
     <properties>
           <property name="enemyType" value="minotaur"/>
-          <property name="enemyCount" type="int" value="10"/>
+          <property name="enemyCount" type="int" value="3"/>
      </properties>
  <layer id="1" name="Map" width="30" height="20">
   <data encoding="csv">
