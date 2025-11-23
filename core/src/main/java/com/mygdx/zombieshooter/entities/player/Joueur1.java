@@ -6,7 +6,7 @@ import com.mygdx.zombieshooter.ui.AudioManger;
 
 public class Joueur1 extends Player {
     public Joueur1() {
-        super(100, 100, "Gangsters_1/Idle_2.png", 10, 100, 100, 128, 128);
+        super(100, 100, "Gangsters_1/Idle_2.png", 10, 100000, 100, 128, 128);
     }
 
     protected void onStateChanged(State majState){
