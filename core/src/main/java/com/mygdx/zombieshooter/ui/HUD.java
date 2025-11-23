@@ -20,6 +20,7 @@ public class HUD {
         stage = new Stage(viewport, batch);
 
         BitmapFont font = new BitmapFont();
+        font.getData().setScale(2f);
 
         Label titleLabel = new Label("Zombie Shooter", new Label.LabelStyle(font, Color.RED));
         scoreLabel  = new Label("Score: 0", new Label.LabelStyle(font, Color.WHITE));

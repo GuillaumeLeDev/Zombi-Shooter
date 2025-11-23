@@ -68,7 +68,9 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
     private boolean mapChanged = false;
     private int currentMap = 0;
     private final String[] maps = {
-        "maps/map_with_collision.tmx",
+        "maps/dungeon1.tmx",
+        "maps/dungeon2.tmx",
+        "maps/dungeon3.tmx",
         "maps/map_WereWolf.tmx",
         "maps/map_Indoor.tmx",
         //"maps/map_Ilot.tmx", annulé car mauvaises taille de map
@@ -335,11 +337,7 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
 
             player.setPosition(100, 100);
 
-            if (currentMap + 1 == maps.length) {
-                mapChanged = true;
-            } else {
-                mapChanged = false;
-            }
+            mapChanged = currentMap + 1 == maps.length;
 
         });
 
@@ -489,7 +487,6 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         Gdx.input.setInputProcessor(null);
         Gdx.graphics.setCursor(crosshair);
     }
-// Inutile je le fait pour mettre à jour le merge
 
 
 }
