@@ -70,8 +70,14 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
     private final String[] maps = {
         "maps/map_with_collision.tmx",
         "maps/map_WereWolf.tmx",
-        "maps/map_with_collision.tmx",
-        "maps/map_WereWolf.tmx",
+        "maps/map_Indoor.tmx",
+        //"maps/map_Ilot.tmx", annulé car mauvaises taille de map
+        "maps/map_gothique.tmx",
+        "maps/map_village.tmx",
+        "maps/map_japon.tmx"
+
+
+
     };
     private String path;
 
@@ -80,17 +86,15 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         // Fader pour changement de map
         this.game = game;
         this.path = path;
-        state = GAME_RESUME;
-
+        this.player = player;
         this.batch = new SpriteBatch();
-
+        state = GAME_RESUME;
         map = new GameMap(path);
         hud = new HUD(game.batch);
+
         ZombieSpawner = new ZombieSpawner();
-        this.player = player;
-        for (int i = 0; i < map.enemyCount; i++) {
-            ZombieSpawner.spawnEnemy(map.enemyType);
-        }
+
+        ZombieSpawner.startWave(map.enemyType, map.enemyCount);
 
         bullets = new ArrayList<>();
 
@@ -327,11 +331,16 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
             map = new GameMap(maps[currentMap]);
 
             ZombieSpawner.reset();
-            for (int i = 0; i < map.enemyCount; i++) {
-                ZombieSpawner.spawnEnemy(map.enemyType);
-            }
+            ZombieSpawner.startWave(map.enemyType, map.enemyCount);
 
             player.setPosition(100, 100);
+
+            if (currentMap + 1 == maps.length) {
+                mapChanged = true;
+            } else {
+                mapChanged = false;
+            }
+
         });
 
     }
@@ -480,6 +489,7 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         Gdx.input.setInputProcessor(null);
         Gdx.graphics.setCursor(crosshair);
     }
+// Inutile je le fait pour mettre à jour le merge
 
 
 }

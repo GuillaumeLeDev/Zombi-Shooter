@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="44">
  <tileset firstgid="1" source="fichier tsx/Full.tsx"/>
+ <properties>
+       <property name="enemyType" value="werewolf"/>
+       <property name="enemyCount" type="int" value="5"/>
+ </properties>
  <layer id="2" name="fond" width="30" height="20">
   <data encoding="csv">
 19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,

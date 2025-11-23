@@ -20,7 +20,6 @@ import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.player.Joueur1;
 import com.mygdx.zombieshooter.entities.player.Samourai;
 import com.mygdx.zombieshooter.entities.player.Soldier;
-import com.mygdx.zombieshooter.ui.GameOverUi;
 
 public class MainMenuScreen implements Screen {
     private final Main game;
@@ -162,11 +161,13 @@ public class MainMenuScreen implements Screen {
 
         game.batch.end();
 
+        bouton.setPosition(xPers + 150 , enterY + 70);
+
         stage.draw();
 
         // Keyboard controls
-            if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-                game.setScreen(new PlayScreen(game, player, "maps/map_with_collision.tmx"));
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            game.setScreen(new PlayScreen(game, player, "maps/map_japon.tmx"));
             if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
                 System.out.println("Fermeture du jeu.");
                 Gdx.app.exit();
@@ -212,3 +213,4 @@ public class MainMenuScreen implements Screen {
         return player;
     }
 }
+
