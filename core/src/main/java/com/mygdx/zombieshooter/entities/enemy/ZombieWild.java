@@ -15,15 +15,17 @@ public class ZombieWild extends Enemy {
         switch (majState) {
             case IDLE:
                 loadSheet("WildZombie/Eating.png", 11);
+                AudioManger.playZombieIDLE();
                 break;
 
             case RUN:
                 loadSheet("WildZombie/Run.png", 8);
-                AudioManger.playZombieAttack();
+                AudioManger.playZombieRun();
                 break;
 
             case MELEE:
                 loadSheet("WildZombie/Attack_1.png", 4);
+                AudioManger.playZombieAttack();
                 break;
 
             case HURT:
