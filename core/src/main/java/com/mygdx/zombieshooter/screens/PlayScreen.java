@@ -489,6 +489,7 @@ public class PlayScreen implements Screen, PauseMenuListener, GameOverListener {
         Gdx.input.setInputProcessor(null);
         Gdx.graphics.setCursor(crosshair);
     }
+// Inutile je le fait pour mettre à jour le merge
 
 
 }
