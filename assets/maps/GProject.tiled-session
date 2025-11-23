@@ -26,22 +26,37 @@
             "scaleInDock": 1
         },
         "fichier tsx/32x32 first tileset.tsx": {
-            "scaleInDock": 1,
+            "scaleInDock": 0.33,
             "scaleInEditor": 1
+        },
+        "fichier tsx/House.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/OuterTileset.tsx": {
+            "scaleInDock": 1
         },
         "fichier tsx/Plage2.tsx": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
             "scaleInEditor": 1
         },
+        "fichier tsx/TX Plant with Shadow.tsx": {
+            "scaleInDock": 1
+        },
         "fichier tsx/TX Props with Shadow.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/TX Tileset Grass.tsx": {
+            "scaleInDock": 1
+        },
+        "fichier tsx/TX Tileset Wall.tsx": {
             "scaleInDock": 1
         },
         "fichier tsx/assets_basic.tsx": {
             "scaleInDock": 1
         },
         "fichier tsx/assets_spritesheet_v2_free.tsx": {
-            "scaleInDock": 3.6577
+            "scaleInDock": 1
         },
         "fichier tsx/fence.tsx": {
             "dynamicWrapping": false,
@@ -113,8 +128,8 @@
             "scale": 0.75,
             "selectedLayer": 3,
             "viewCenter": {
-                "x": 320,
-                "y": 166.66666666666663
+                "x": 416.66666666666663,
+                "y": 165.33333333333326
             }
         },
         "tilesets/32x32 first tileset.tsx": {
@@ -138,13 +153,21 @@
     "map.lastUsedFormat": "tmx",
     "openFiles": [
         "map_village.tmx",
-        "map3.tmx"
+        "map_japon.tmx",
+        "fichier tsx/32x32 first tileset.tsx",
+        "map_gothique.tmx",
+        "map_Ilot.tmx",
+        "map_WereWolf.tmx"
     ],
     "project": "GProject.tiled-project",
     "recentFiles": [
-        "map3.tmx",
-        "map_village.tmx",
+        "map_WereWolf.tmx",
+        "map_Ilot.tmx",
+        "map_gothique.tmx",
         "fichier tsx/32x32 first tileset.tsx",
+        "map_japon.tmx",
+        "map_village.tmx",
+        "map3.tmx",
         "fichier tsx/Plage2.tsx"
     ],
     "tileset.lastUsedFormat": "tsx"
