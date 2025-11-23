@@ -2,6 +2,7 @@ package com.mygdx.zombieshooter.entities.player;
 
 import com.mygdx.zombieshooter.entities.Player;
 import com.mygdx.zombieshooter.entities.enums.State;
+import com.mygdx.zombieshooter.ui.AudioManger;
 
 public class Joueur1 extends Player {
     public Joueur1() {
@@ -13,6 +14,7 @@ public class Joueur1 extends Player {
         switch (majState) {
             case IDLE:
                 loadSheet("Gangsters_1/Idle_2.png", 10);
+                AudioManger.playPlayerBreath();
                 break;
 
             case RUN:
@@ -25,6 +27,7 @@ public class Joueur1 extends Player {
 
             case HURT:
                 loadSheet("Gangsters_1/Hurt.png", 5);
+                AudioManger.playPlayerHurt();
                 break;
 
             case DEAD:

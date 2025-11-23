@@ -34,7 +34,7 @@ public class Thomson extends Weapon {
                 resetBulletCooldown();
                 Bullet thompson = new Bullet(originX, originY, targetX, targetY, bulletDamage, speed, texture, range);
                 bullets.add(thompson);
-                AudioManger.playRifleShot();
+                AudioManger.playThompsonShoot();
                 break;
 
             case MELEE:

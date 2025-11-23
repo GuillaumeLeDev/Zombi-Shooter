@@ -31,6 +31,7 @@ public class GameMap {
 
         // Enemies type and count depends on map
         MapProperties props = map.getProperties();
+
         enemyType = props.get("enemyType", String.class);
         enemyCount = props.get("enemyCount", Integer.class);
 
