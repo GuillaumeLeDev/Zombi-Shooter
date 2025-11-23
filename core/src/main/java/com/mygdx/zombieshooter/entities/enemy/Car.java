@@ -5,7 +5,7 @@ import com.mygdx.zombieshooter.entities.enums.State;
 
 public class Car extends Enemy {
     public Car(float x, float y) {
-        super(x, y, "Jeep_1/Idle.png", 4, 300, 50f, 0.5f, 70, 300, 10, 192, 192);
+        super(x, y, "Jeep_1/Idle.png", 4, 30, 50f, 0.5f, 70, 300, 10, 192, 192);
     }
     @Override
     protected void onStateChanged(State majState){
